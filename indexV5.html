@@ -1,0 +1,2436 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Multiverso 13 | Plataforma Interdimensional de Estudos</title>
+  
+  <!-- Google Fonts: Outfit, Plus Jakarta Sans e JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Confetti -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            display: ['"Outfit"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #07080d;
+      background-image: 
+        radial-gradient(at 0% 0%, rgba(168, 85, 247, 0.14) 0px, transparent 50%),
+        radial-gradient(at 100% 0%, rgba(6, 182, 212, 0.14) 0px, transparent 50%),
+        radial-gradient(at 50% 100%, rgba(244, 63, 94, 0.10) 0px, transparent 50%);
+      background-attachment: fixed;
+    }
+    .glass-panel {
+      background: rgba(18, 21, 33, 0.86);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+    }
+    .glass-sub {
+      background: rgba(11, 13, 22, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Anel de Foco de 10 Minutos */
+    .focus-ring-svg {
+      width: 18px;
+      height: 18px;
+      transform: rotate(-90deg);
+    }
+    .focus-ring-bg {
+      fill: none;
+      stroke: rgba(255, 255, 255, 0.15);
+      stroke-width: 3;
+    }
+    .focus-ring-progress {
+      fill: none;
+      stroke: #10b981;
+      stroke-width: 3;
+      stroke-linecap: round;
+      stroke-dasharray: 38;
+      stroke-dashoffset: 38;
+      transition: stroke-dashoffset 0.8s linear;
+    }
+  </style>
+</head>
+<body class="text-slate-100 min-h-screen flex flex-col selection:bg-fuchsia-500 selection:text-white">
+
+  <!-- TOAST DE NOTIFICAÇÃO -->
+  <div id="toastBox" class="fixed bottom-5 right-5 z-50 hidden max-w-sm glass-panel border border-fuchsia-500/50 rounded-2xl p-4 shadow-2xl transition-all">
+    <p id="toastText" class="text-xs sm:text-sm font-semibold text-white leading-relaxed"></p>
+  </div>
+
+  <!-- =========================================================================
+       MODAL: CARTA-CÁPSULA DE 13 ANOS (ABRE NO 1º LOGIN OU PELO BOTÃO NO TOPO)
+       ========================================================================= -->
+  <div id="letterModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+    <div class="glass-panel w-full max-w-lg rounded-3xl p-6 sm:p-8 border border-fuchsia-500/40 shadow-2xl relative overflow-y-auto max-h-[90vh]">
+      <div class="text-center mb-4">
+        <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-fuchsia-500/20 text-fuchsia-300 border border-fuchsia-500/30 mb-2">
+          💌 Mensagem Especial do Seu Primo
+        </span>
+        <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-white">
+          Bem-vinda aos seus 13 Anos! ✨
+        </h2>
+      </div>
+
+      <div class="space-y-3.5 text-xs sm:text-sm text-slate-200 leading-relaxed bg-slate-950/70 p-5 rounded-2xl border border-white/10">
+        <p>Oi, minha diva!</p>
+        <p>
+          Eu construí este <strong>Portal do Multiverso</strong> linha por linha especialmente para você. Sabe por quê? Porque eu enxergo em você uma inteligência, uma criatividade e um potencial gigantescos!
+        </p>
+        <p>
+          Muitas vezes, a escola faz parecer que estudar é só decorar coisas chatas para uma prova. Mas a verdade é que o conhecimento — na língua portuguesa, na matemática, na ciência e na forma como entendemos a sociedade — é o maior <strong>superpoder</strong> que existe para ninguém nunca enganar você e para você conquistar o futuro que quiser (inclusive nas melhores escolas técnicas e federais do Rio!).
+        </p>
+        <p>
+          Aqui você é a protagonista: vá no seu ritmo, ouça as histórias, erre sem medo de aprender, crie desafios para mim e conte sempre comigo como seu parceiro e mentor. Quando você avança, toda a nossa família avança junto!
+        </p>
+        <p class="font-bold text-cyan-300 pt-1">
+          Com todo carinho e orgulho,<br>Seu Primo 💜
+        </p>
+      </div>
+
+      <button onclick="closeWelcomeLetter()" class="w-full mt-5 py-3.5 rounded-xl font-display font-bold text-sm bg-gradient-to-r from-rose-500 via-fuchsia-600 to-cyan-500 text-white shadow-lg hover:opacity-95 transition">
+        Começar Minha Jornada Dimensional →
+      </button>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       TELA 1: LOGIN COM NOME + PIN (MULTI-PERFIL)
+       ========================================================================= -->
+  <section id="screen-login" class="min-h-screen flex items-center justify-center p-4">
+    <div class="glass-panel w-full max-w-md rounded-3xl p-7 sm:p-8 shadow-2xl border border-white/10 relative overflow-hidden">
+      <div class="absolute -right-8 -top-8 text-8xl opacity-10 pointer-events-none">🌌</div>
+      
+      <div class="text-center mb-6">
+        <span class="inline-block px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-fuchsia-500/15 text-fuchsia-300 border border-fuchsia-500/30 mb-3">
+          Plataforma Interdimensional v5.0
+        </span>
+        <h1 class="font-display text-3xl font-extrabold bg-gradient-to-r from-rose-400 via-fuchsia-400 to-cyan-400 bg-clip-text text-transparent">
+          MULTIVERSO 13
+        </h1>
+        <p class="text-xs sm:text-sm text-slate-400 mt-1">
+          Digite seu Nome e seu PIN de acesso para carregar seu perfil, XP e universos de estudo.
+        </p>
+      </div>
+
+      <div class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">Nome da Exploradora</label>
+          <input type="text" id="loginName" placeholder="Digite seu nome..." class="w-full bg-slate-950/90 border border-white/15 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-fuchsia-500">
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">PIN Secreto (4 dígitos)</label>
+          <input type="password" id="loginPin" maxlength="8" placeholder="••••" class="w-full bg-slate-950/90 border border-white/15 rounded-xl px-4 py-3 text-sm font-mono tracking-widest text-white focus:outline-none focus:border-cyan-400">
+        </div>
+
+        <button onclick="handleLogin()" class="w-full py-3.5 rounded-xl font-display font-bold text-sm bg-gradient-to-r from-rose-500 via-fuchsia-600 to-cyan-500 text-white shadow-lg hover:opacity-95 transition">
+          Entrar no Multiverso →
+        </button>
+
+        <div class="pt-4 border-t border-white/10 text-center">
+          <p class="text-[11px] text-slate-400 mb-2">Acessos rápidos configurados:</p>
+          <div class="flex flex-wrap justify-center gap-2">
+            <button onclick="quickLogin('Diva 13', '2210')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/5 hover:bg-white/10 text-cyan-300 border border-cyan-500/30 transition">
+              🎂 Perfil 13 Anos (PIN: 2210)
+            </button>
+            <button onclick="quickLogin('Visitante', '0000')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10 transition">
+              🚀 Teste Rápido (PIN: 0000)
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       ESTRUTURA LOGADA (CABEÇALHO + CONTEÚDO)
+       ========================================================================= -->
+  <div id="app-authenticated" class="hidden flex-1 flex flex-col">
+
+    <!-- TOPBAR -->
+    <header class="sticky top-0 z-30 glass-panel border-b border-white/10">
+      <div class="max-w-6xl mx-auto px-4 py-3">
+        <div class="flex flex-wrap items-center justify-between gap-2.5">
+          
+          <!-- Seletor de Universo + Botão da Carta -->
+          <div class="flex items-center gap-2">
+            <button onclick="showUniverseSelector()" class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 transition" title="Trocar de Universo">
+              <span class="text-xl" id="currentUniverseIcon">🌌</span>
+              <div class="text-left">
+                <div class="font-display font-extrabold text-xs sm:text-sm text-white leading-none">MULTIVERSO 13</div>
+                <div class="text-[10px] text-cyan-400 font-semibold mt-0.5" id="currentUniverseName">Escolher Universo ▾</div>
+              </div>
+            </button>
+
+            <button onclick="openWelcomeLetter()" class="px-2.5 py-1.5 rounded-xl bg-fuchsia-500/15 hover:bg-fuchsia-500/25 border border-fuchsia-500/30 text-fuchsia-200 text-xs font-bold transition" title="Reler a Carta de 13 Anos do Primo">
+              💌 Carta
+            </button>
+          </div>
+
+          <!-- Navegação Principal: Trilhas | Recompensas | Histórico | Criar Desafio -->
+          <nav class="flex flex-wrap items-center gap-1 bg-slate-950/80 p-1 rounded-xl border border-white/10">
+            <button onclick="switchMainTab('trilhas')" id="tabBtn-trilhas" class="px-2.5 sm:px-3 py-1.5 rounded-lg font-display font-bold text-xs transition bg-gradient-to-r from-fuchsia-600 to-purple-600 text-white shadow">
+              🗺️ Trilhas
+            </button>
+            <button onclick="switchMainTab('recompensas')" id="tabBtn-recompensas" class="px-2.5 sm:px-3 py-1.5 rounded-lg font-display font-bold text-xs transition text-slate-300 hover:text-white">
+              🏆 Recompensas <span id="badgeCountChip" class="ml-0.5 text-[10px] px-1.5 py-0.2 rounded-full bg-white/10">0</span>
+            </button>
+            <button onclick="switchMainTab('historico')" id="tabBtn-historico" class="px-2.5 sm:px-3 py-1.5 rounded-lg font-display font-bold text-xs transition text-slate-300 hover:text-white">
+              📖 Histórico
+            </button>
+            <button onclick="switchMainTab('criador')" id="tabBtn-criador" class="px-2.5 sm:px-3 py-1.5 rounded-lg font-display font-bold text-xs transition text-slate-300 hover:text-white">
+              ✨ Criar Desafio
+            </button>
+          </nav>
+
+          <!-- Anel de Foco Diário + Status do Perfil -->
+          <div class="flex items-center gap-2">
+            <button onclick="toggleFocusTimer()" id="focusToggleBtn" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-slate-900/95 hover:bg-slate-800 border border-emerald-500/30 text-[11px] font-semibold text-slate-200 transition" title="Clique para iniciar ou pausar seus 10 minutos de foco diário (+10 XP)">
+              <svg class="focus-ring-svg" viewBox="0 0 16 16">
+                <circle class="focus-ring-bg" cx="8" cy="8" r="6"></circle>
+                <circle class="focus-ring-progress" id="focusRing" cx="8" cy="8" r="6"></circle>
+              </svg>
+              <span id="focusTimerText">▶ 0:00/10m</span>
+            </button>
+
+            <div class="text-right hidden md:block">
+              <div class="text-xs font-bold text-white" id="userNameDisplay">Exploradora</div>
+              <div class="text-[11px] text-emerald-400 font-semibold">
+                ⚡ <span id="userXpDisplay">0</span> XP • Nv. <span id="userLevelDisplay">1</span>
+              </div>
+            </div>
+
+            <button onclick="logoutUser()" class="px-2.5 py-1.5 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/30 text-xs font-bold transition" title="Sair ou Trocar PIN">
+              Sair
+            </button>
+          </div>
+
+        </div>
+      </div>
+    </header>
+
+    <!-- =======================================================================
+         TELA 2: SELETOR DE UNIVERSOS DE ESTUDO
+         ======================================================================= -->
+    <section id="view-universes" class="max-w-5xl mx-auto w-full px-4 py-8">
+      <div class="text-center max-w-2xl mx-auto mb-8">
+        <span class="px-3 py-1 rounded-full text-xs font-bold bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">
+          ✨ Portal de Universos Temáticos
+        </span>
+        <h2 class="font-display text-2xl sm:text-4xl font-extrabold text-white mt-3 mb-2">
+          Escolha o seu Universo de Estudo
+        </h2>
+        <p class="text-slate-400 text-xs sm:text-sm leading-relaxed">
+          Cada universo conecta suas séries e personagens favoritos com desafios interdisciplinares de Português, Matemática, Ciências, Pensamento Crítico e Futuro.
+        </p>
+      </div>
+
+      <div id="universesGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-5"></div>
+    </section>
+
+    <!-- =======================================================================
+         TELA 3: WORKSPACE DA TRILHA (MENU VERTICAL LATERAL + TELA DAS COISAS)
+         ======================================================================= -->
+    <section id="view-trilhas" class="hidden flex-1 max-w-6xl w-full mx-auto px-4 py-6">
+      <div class="flex flex-col lg:flex-row gap-6 items-start">
+        
+        <!-- MENU VERTICAL LATERAL DE NÍVEIS (SIDEBAR) -->
+        <aside class="w-full lg:w-72 flex-shrink-0 glass-panel rounded-3xl p-4 border border-white/10">
+          <div class="flex items-center justify-between pb-3 mb-3 border-b border-white/10">
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-wider text-cyan-400">Trilha de Níveis</span>
+              <h3 class="font-display font-bold text-base text-white" id="sidebarUniverseTitle">Universo</h3>
+            </div>
+            <button onclick="showUniverseSelector()" class="text-xs text-fuchsia-400 hover:underline font-semibold">
+              Trocar ⇄
+            </button>
+          </div>
+
+          <!-- Lista Vertical [Nível 1] [Nível 2 🔒] ... -->
+          <div id="sidebarLevelsList" class="space-y-2 max-h-[65vh] overflow-y-auto pr-1"></div>
+        </aside>
+
+        <!-- "TELA DAS COISAS" (PAINEL PRINCIPAL À DIREITA) -->
+        <main id="mainStagePanel" class="flex-1 w-full glass-panel rounded-3xl p-5 sm:p-8 border border-white/10 min-h-[540px]">
+          <!-- Conteúdo dinâmico do Nível selecionado -->
+        </main>
+
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         TELA 4: ÁREA UNIFICADA DE RECOMPENSAS (INSÍGNIAS SVG + RECOMPENSAS REAIS)
+         ======================================================================= -->
+    <section id="view-recompensas" class="hidden max-w-6xl w-full mx-auto px-4 py-6 space-y-8">
+      
+      <div class="glass-panel rounded-3xl p-6 border border-emerald-500/30 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div>
+          <span class="px-3 py-1 rounded-full text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30">
+            🏆 Galeria Unificada de Conquistas
+          </span>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-2">
+            Catálogo de Insígnias & Recompensas
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-300 mt-1">
+            Conclua os níveis, valide com o seu primo para ganhar XP Bônus e troque seu Saldo por recompensas reais!
+          </p>
+        </div>
+        <div class="flex gap-3">
+          <div class="glass-sub rounded-2xl p-4 text-center min-w-[125px] border border-amber-500/30">
+            <div class="text-[10px] uppercase font-bold text-slate-400">Insígnias</div>
+            <div class="font-display font-extrabold text-2xl text-amber-400 mt-0.5" id="rewardsInsigniaCount">0 / 16</div>
+          </div>
+          <div class="glass-sub rounded-2xl p-4 text-center min-w-[125px] border border-emerald-500/40">
+            <div class="text-[10px] uppercase font-bold text-slate-400">Saldo Disponível</div>
+            <div class="font-display font-extrabold text-2xl text-emerald-400 mt-0.5" id="rewardsBalanceCount">0 XP</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PARTE 1: CATÁLOGO DE INSÍGNIAS / RELÍQUIAS DIGITAIS (COM ARTE SVG) -->
+      <div>
+        <div class="mb-4">
+          <h3 class="font-display text-xl font-bold text-white">🛡️ 1. Catálogo de Insígnias e Relíquias Digitais</h3>
+          <p class="text-xs text-slate-400">Artefato digital exclusivo desbloqueado ao concluir cada nível (ganha selo especial quando validado pelo primo!).</p>
+        </div>
+        <div id="insigniasCatalogGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-4"></div>
+      </div>
+
+      <!-- PARTE 2: CATÁLOGO DE RECOMPENSAS REAIS -->
+      <div class="pt-4 border-t border-white/10">
+        <div class="mb-4">
+          <h3 class="font-display text-xl font-bold text-white">🎁 2. Catálogo de Recompensas Reais</h3>
+          <p class="text-xs text-slate-400">Use seu Saldo de XP para destravar experiências, livros, passeios e mimos com o seu primo!</p>
+        </div>
+        <div id="realRewardsCatalogGrid" class="grid grid-cols-1 sm:grid-cols-3 gap-4"></div>
+      </div>
+
+    </section>
+
+    <!-- =======================================================================
+         TELA 5: MEU HISTÓRICO (GRIMÓRIO DO QUE FOI APRENDIDO)
+         ======================================================================= -->
+    <section id="view-historico" class="hidden max-w-5xl w-full mx-auto px-4 py-6 space-y-6">
+      <div class="glass-panel rounded-3xl p-6 border border-cyan-500/30 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div>
+          <span class="px-3 py-1 rounded-full text-xs font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">
+            📖 Grimório de Saberes Desbloqueados
+          </span>
+          <h2 class="font-display text-2xl font-bold text-white mt-2">
+            Meu Histórico de Aprendizagem
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-300 mt-1">
+            Cada vez que você completa um nível, os tópicos aprendidos e a sua reflexão ficam registrados aqui para consulta!
+          </p>
+        </div>
+        <div class="flex gap-2">
+          <button onclick="exportProfileBackup()" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-cyan-500/30">
+            💾 Exportar Backup
+          </button>
+          <button onclick="importProfileBackup()" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-fuchsia-300 border border-fuchsia-500/30">
+            🔄 Importar
+          </button>
+        </div>
+      </div>
+
+      <div id="learningHistoryContainer" class="space-y-4"></div>
+    </section>
+
+    <!-- =======================================================================
+         TELA 6: LABORATÓRIO "DESAFIE O PRIMO" (PROTAGONISMO & CO-AUTORIA)
+         ======================================================================= -->
+    <section id="view-criador" class="hidden max-w-4xl w-full mx-auto px-4 py-6 space-y-6">
+      <div class="glass-panel rounded-3xl p-6 sm:p-8 border border-fuchsia-500/30">
+        <span class="px-3 py-1 rounded-full text-xs font-bold bg-fuchsia-500/20 text-fuchsia-300 border border-fuchsia-500/30">
+          ✨ Você no Comando (+15 XP por Desafio Criado)
+        </span>
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-2">
+          Laboratório de Criação: Desafie o Seu Primo!
+        </h2>
+        <p class="text-xs sm:text-sm text-slate-300 mt-1 leading-relaxed">
+          O jeito mais poderoso de aprender é ensinar e inventar perguntas! Crie um desafio sobre alguma matéria da sua escola, uma curiosidade de <em>Stranger Things</em>, <em>Homem-Aranha</em> ou <em>Stitch</em> e mande para o seu primo tentar acertar!
+        </p>
+
+        <div class="space-y-4 mt-6">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">Universo / Tema do Desafio</label>
+              <select id="creatorTheme" class="w-full bg-slate-950 border border-white/15 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white">
+                <option value="🧇 Stranger Things / Português">🧇 Stranger Things / Português</option>
+                <option value="🕷️ Homem-Aranha / Matemática">🕷️ Homem-Aranha / Matemática</option>
+                <option value="🛸 Stitch / Ciências">🛸 Stitch / Ciências</option>
+                <option value="✊ Sociedade, História & Futuro">✊ Sociedade, História & Futuro</option>
+                <option value="🎬 Curiosidade Cultura Pop / Escola">🎬 Curiosidade Cultura Pop / Escola</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">Título da Sua Missão</label>
+              <input type="text" id="creatorTitle" placeholder="Ex: O Enigma do Vecna / Desafio das Frações" class="w-full bg-slate-950 border border-white/15 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white">
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">A Sua Pergunta para o Primo</label>
+            <textarea id="creatorQuestion" rows="2" placeholder="Digite aqui a pergunta que você quer ver se o seu primo consegue responder..." class="w-full bg-slate-950 border border-white/15 rounded-xl p-3 text-xs sm:text-sm text-white"></textarea>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label class="block text-[11px] font-bold uppercase text-emerald-400 mb-1">✅ Alternativa CORRETA</label>
+              <input type="text" id="creatorOptCorrect" placeholder="Resposta certa..." class="w-full bg-slate-950 border border-emerald-500/40 rounded-xl px-3 py-2 text-xs text-white">
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold uppercase text-rose-400 mb-1">❌ Pegadinha 1 (Errada)</label>
+              <input type="text" id="creatorOptWrong1" placeholder="Resposta errada 1..." class="w-full bg-slate-950 border border-white/15 rounded-xl px-3 py-2 text-xs text-white">
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold uppercase text-rose-400 mb-1">❌ Pegadinha 2 (Errada)</label>
+              <input type="text" id="creatorOptWrong2" placeholder="Resposta errada 2..." class="w-full bg-slate-950 border border-white/15 rounded-xl px-3 py-2 text-xs text-white">
+            </div>
+          </div>
+
+          <button onclick="createAndSendChallenge()" class="w-full py-3.5 rounded-xl font-display font-bold text-xs sm:text-sm bg-gradient-to-r from-fuchsia-600 via-purple-600 to-cyan-500 text-white shadow-lg hover:opacity-95 transition">
+            🚀 Salvar Desafio (+15 XP) e Enviar para o Primo no WhatsApp!
+          </button>
+        </div>
+      </div>
+
+      <!-- Lista de Desafios que Ela Já Criou -->
+      <div class="glass-panel rounded-3xl p-6 border border-white/10">
+        <h3 class="font-display font-bold text-base text-white mb-3">📂 Desafios Criados por Você</h3>
+        <div id="customChallengesList" class="space-y-3"></div>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    // =========================================================================
+    // ⚠️ CONFIGURAÇÃO DO MENTOR (TROQUE PELO SEU NÚMERO COM DDD!)
+    // =========================================================================
+    const TELEFONE_PRIMO = "5521999999999"; // Ex: "5521988887777"
+    const PIN_MESTRE_MENTOR = "1313";       // Código coringa que valida qualquer Selo do Primo
+
+    // =========================================================================
+    // DICIONÁRIO DO GLOSSÁRIO INTERATIVO POR NÍVEL (ACESSIBILIDADE LEITORA)
+    // =========================================================================
+    const GLOSSARIO_POR_NIVEL = {
+      m1: [
+        { term: "Omissão", def: "Deixar de dizer ou esconder de propósito uma informação importante para mudar o sentido da história." },
+        { term: "Enquadramento", def: "O ângulo ou 'recorte' que um jornal escolhe mostrar, deixando o resto de fora." },
+        { term: "Telecinese", def: "Habilidade fictícia da Onze de mover objetos usando apenas a força da mente." }
+      ],
+      m2: [
+        { term: "Fração", def: "Forma de representar partes iguais de um todo (ex: 1/4 é uma parte de algo dividido em 4)." },
+        { term: "Porcentagem", def: "Fração de um total de 100 partes (25% equivale exatamente a 1/4, ou a metade da metade)." },
+        { term: "Proporção", def: "Equilíbrio matemático entre as quantidades de uma receita ou fórmula." }
+      ],
+      m3: [
+        { term: "Mistura Homogênea", def: "Mistura onde tudo fica com um único aspecto visível (1 fase), como água com sal dissolvido." },
+        { term: "Mistura Heterogênea", def: "Mistura onde conseguimos enxergar duas ou mais partes separadas (fases), como água e óleo." },
+        { term: "Transformação Química", def: "Reação em que as substâncias iniciais se transformam em substâncias totalmente novas." }
+      ],
+      m4: [
+        { term: "Ensino Médio Integrado", def: "Modalidade em que você faz o Ensino Médio junto com uma formação técnica profissional na mesma escola." },
+        { term: "Edital", def: "Documento oficial público que traz todas as regras, datas, vagas e prazos de um processo seletivo." },
+        { term: "Isenção de Taxa", def: "Direito de fazer a inscrição da prova gratuitamente, sem precisar pagar o boleto da taxa." }
+      ],
+      m5: [
+        { term: "Ironia", def: "Figura de linguagem onde dizemos o oposto do que pensamos para fazer crítica ou humor." },
+        { term: "Linguagem Verbal", def: "Comunicação feita por meio de palavras escritas ou faladas." },
+        { term: "Linguagem Não Verbal", def: "Comunicação feita por imagens, expressões do rosto, gestos e cenários." }
+      ],
+      m6: [
+        { term: "Expressão Numérica", def: "Sequência de operações matemáticas que deve ser resolvida seguindo uma ordem de prioridade." },
+        { term: "Hierarquia", def: "Ordem de prioridade: 1º Parênteses ( ), 2º Multiplicação/Divisão, 3º Soma/Subtração." }
+      ],
+      m7: [
+        { term: "Célula", def: "A menor unidade viva que forma o corpo de todos os seres vivos." },
+        { term: "Neurônio", def: "Célula do sistema nervoso especializada em transmitir mensagens elétricas (impulsos nervosos)." },
+        { term: "Ato Reflexo", def: "Resposta muscular ultrarrápida e involuntária comandada pela medula espinhal para proteger o corpo." }
+      ],
+      m8: [
+        { term: "OBMEP", def: "Olimpíada Brasileira de Matemática das Escolas Públicas (o Nível 1 é para o 6º e 7º ano)." },
+        { term: "PIC Jr.", def: "Programa de Iniciação Científica Júnior para estudantes medalhistas aprofundarem seus estudos." }
+      ],
+      m9: [
+        { term: "Classe Trabalhadora", def: "Conjunto de todas as pessoas que vivem do próprio trabalho (salário/serviço) e produzem a riqueza do país." },
+        { term: "Desigualdade Social", def: "Diferença injusta na distribuição da renda, da riqueza e do acesso a oportunidades." }
+      ],
+      m10: [
+        { term: "Bode Expiatório", def: "Pessoa ou grupo vulnerável escolhido injustamente para levar a culpa por uma crise sem provas." },
+        { term: "Autoritarismo", def: "Sistema ou atitude que concentra poder, persegue opositores e desrespeita a democracia e os direitos humanos." },
+        { term: "Presunção de Inocência", def: "Direito humano fundamental: ninguém pode ser considerado culpado sem provas e julgamento justo." }
+      ],
+      m11: [
+        { term: "Direitos Sociais", def: "Direitos garantidos na Constituição para todos (educação, saúde/SUS, moradia, lazer, trabalho)." },
+        { term: "Políticas Públicas", def: "Programas e serviços permanentes criados pelo Estado (como escolas e postos do SUS) para atender a população." }
+      ],
+      m12: [
+        { term: "Ponto de Partida", def: "As condições financeiras e de acesso à informação que uma pessoa ou família tem no início da caminhada." },
+        { term: "Autonomia", def: "Capacidade de pensar por conta própria e tomar decisões conscientes sobre o seu futuro." }
+      ],
+      m13: [
+        { term: "Interseccionalidade", def: "Enxergar como classe social, raça e gênero se cruzam nas experiências das pessoas na sociedade." },
+        { term: "Órbita", def: "Trajetória curva que uma nave, satélite ou planeta percorre no espaço sob ação da gravidade." }
+      ],
+      m14: [
+        { term: "Ilha de Calor", def: "Aumento da temperatura em áreas urbanas com muito asfalto/concreto e poucas árvores." },
+        { term: "Pontos Percentuais", def: "Diferença aritmética direta entre duas porcentagens (ex: de 40% para 10% são 30 pontos percentuais)." },
+        { term: "Justiça Climática", def: "Luta para que bairros trabalhadores tenham árvores, saneamento e proteção contra o calor e enchentes." }
+      ],
+      m15: [
+        { term: "Variação Linguística", def: "Diferentes modos de falar uma língua conforme a região, época ou situação." },
+        { term: "Norma-Padrão", def: "Conjunto de regras de escrita formal usado em documentos, livros e redações de exames." },
+        { term: "Preconceito Linguístico", def: "Desrespeitar ou diminuir alguém por causa do seu sotaque ou modo popular de falar." }
+      ],
+      m16: [
+        { term: "Integridade", def: "Qualidade de quem age com honestidade, justiça e respeito aos direitos dos outros." },
+        { term: "Empatia", def: "Capacidade de compreender o sentimento do outro e agir com solidariedade." }
+      ]
+    };
+
+    // =========================================================================
+    // CATÁLOGO DE UNIVERSOS TEMÁTICOS
+    // =========================================================================
+    const UNIVERSOS = [
+      {
+        id: "all",
+        name: "Jornada Integrada (Todos os 16 Níveis)",
+        shortName: "Jornada 16 Níveis",
+        icon: "🌌",
+        accent: "from-rose-500 via-fuchsia-600 to-cyan-500",
+        border: "border-fuchsia-500/40",
+        desc: "A trilha mestra recomendada: intercala Stranger Things, Homem-Aranha, Stitch, Futuro e Consciência Social na ordem pedagógica ideal!"
+      },
+      {
+        id: "hawkins",
+        name: "Universo Stranger Things (Hawkins)",
+        shortName: "Stranger Things",
+        icon: "🧇",
+        accent: "from-rose-600 to-red-600",
+        border: "border-rose-500/40",
+        desc: "Investigue os arquivos secretos de Hawkins com a Onze, Max, Dustin e Erica para dominar Língua Portuguesa, Subtexto, Ironia e Variação Linguística!"
+      },
+      {
+        id: "spider",
+        name: "Universo Homem-Aranha (Aranhaverso)",
+        shortName: "Homem-Aranha",
+        icon: "🕷️",
+        accent: "from-purple-600 to-fuchsia-600",
+        border: "border-purple-500/40",
+        desc: "Entre no laboratório com Miles Morales, Gwen Stacy e Peter Parker para destravar Frações, Porcentagens, Expressões Numéricas e Lógica!"
+      },
+      {
+        id: "stitch",
+        name: "Universo Lilo & Stitch (Experimento 626)",
+        shortName: "Lilo & Stitch",
+        icon: "🛸",
+        accent: "from-cyan-500 to-blue-600",
+        border: "border-cyan-500/40",
+        desc: "Explore a ciência intergaláctica no Havaí: Transformações Químicas, Células, Neurônios, Ato Reflexo, Astronomia e Mulheres Negras na Ciência!"
+      },
+      {
+        id: "futuro_sociedade",
+        name: "Bússola do Futuro & Consciência de Mundo",
+        shortName: "Futuro & Sociedade",
+        icon: "🧭",
+        accent: "from-amber-500 to-emerald-600",
+        border: "border-amber-500/40",
+        desc: "O mapa das Escolas Técnicas/Federais do RJ, Olimpíadas Científicas, Consciência de Classe, Direitos Humanos, Justiça Climática e Caráter!"
+      }
+    ];
+
+    // =========================================================================
+    // GERADOR DE ARTE SVG PARA AS INSÍGNIAS DIGITAIS
+    // =========================================================================
+    function generateInsigniaSVG(icon, theme, unlocked, mentorVerified) {
+      const palettes = {
+        hawkins: { c1: "#f43f5e", c2: "#9f1239", glow: "rgba(244,63,94,0.45)" },
+        spider:  { c1: "#a855f7", c2: "#6b21a8", glow: "rgba(168,85,247,0.45)" },
+        stitch:  { c1: "#06b6d4", c2: "#1e40af", glow: "rgba(6,182,212,0.45)" },
+        futuro:  { c1: "#f59e0b", c2: "#b45309", glow: "rgba(245,158,11,0.45)" },
+        sociedade: { c1: "#10b981", c2: "#065f46", glow: "rgba(16,185,129,0.45)" }
+      };
+      const pal = palettes[theme] || palettes.spider;
+      const gradId = `grad_${theme}_${Math.random().toString(36).slice(2, 7)}`;
+
+      if (!unlocked) {
+        return `
+          <div class="w-20 h-20 mx-auto flex items-center justify-center relative opacity-40 grayscale">
+            <svg viewBox="0 0 100 100" class="w-full h-full">
+              <polygon points="50,5 90,25 90,75 50,95 10,75 10,25" fill="#1e293b" stroke="#475569" stroke-width="4"/>
+              <circle cx="50" cy="50" r="28" fill="#0f172a" stroke="#334155" stroke-width="2" stroke-dasharray="4 2"/>
+            </svg>
+            <span class="absolute text-xl">🔒</span>
+          </div>
+        `;
+      }
+
+      const borderStroke = mentorVerified ? "#fde047" : "#ffffff";
+      return `
+        <div class="w-20 h-20 mx-auto flex items-center justify-center relative transition-transform duration-300 hover:scale-110" style="filter: drop-shadow(0 0 12px ${pal.glow});">
+          <svg viewBox="0 0 100 100" class="w-full h-full">
+            <defs>
+              <linearGradient id="${gradId}" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="${pal.c1}" />
+                <stop offset="100%" stop-color="${pal.c2}" />
+              </linearGradient>
+            </defs>
+            <polygon points="50,4 92,26 92,74 50,96 8,74 8,26" fill="url(#${gradId})" stroke="${borderStroke}" stroke-width="3.5"/>
+            <polygon points="50,12 84,30 84,70 50,88 16,70 16,30" fill="rgba(9,10,15,0.55)" stroke="rgba(255,255,255,0.35)" stroke-width="1.5"/>
+            <circle cx="50" cy="50" r="24" fill="url(#${gradId})" opacity="0.35"/>
+          </svg>
+          <span class="absolute text-3xl select-none">${icon}</span>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // CATÁLOGO DE RECOMPENSAS REAIS
+    // =========================================================================
+    const RECOMPENSAS_REAIS = [
+      { id: "r1", icon: "🍫", title: "Doce ou Chocolate Favorito", desc: "Uma barra de chocolate ou doce especial para comemorar os primeiros níveis!", cost: 45, code: "DOCE13" },
+      { id: "r2", icon: "🍿", title: "Sessão Pipoca VIP em Família", desc: "Você escolhe o filme/série da noite com pipoca caprichada!", cost: 95, code: "PIPOCA13" },
+      { id: "r3", icon: "🍨", title: "Açaí ou Sorvete com o Primo", desc: "Saída especial para tomar um açaí ou sorvete e bater papo sobre a trilha!", cost: 170, code: "ACAI13" },
+      { id: "r4", icon: "🎨", title: "Item de Papelaria, Skin ou Acessório", desc: "Um mimo criativo, item de maquiagem/papelaria ou cartão para jogo favorito!", cost: 260, code: "MIMO13" },
+      { id: "r5", icon: "📚", title: "Livro ou HQ do Seu Universo Favorito", desc: "Um livro ou quadrinho (Stranger Things, Aranhaverso ou outro) escolhido por você!", cost: 360, code: "LIVRO13" },
+      { id: "r6", icon: "🎟️", title: "Dia Épico no Multiverso (Passeio Cultural)", desc: "Um grande passeio no Rio (Cinema VIP, CCBB, Planetário, Museu do Amanhã ou AquaRio)!", cost: 480, code: "PASSEIO13" }
+    ];
+
+    // =========================================================================
+    // BANCO DOS 16 NÍVEIS DA PLATAFORMA
+    // =========================================================================
+    const NIVEIS = [
+      {
+        id: "m1",
+        order: 1,
+        theme: "hawkins",
+        tag: "🧇 Hawkins • Português & Leitura Crítica",
+        title: "O Mistério do Jornal de Hawkins",
+        xp: 20,
+        secretCode: "WAFFLE11",
+        badge: { icon: "🧇", name: "Olhar da Onze", desc: "Lê nas entrelinhas e identifica omissões intencionais." },
+        topicsLearned: [
+          "Diferença entre Fato e Enquadramento (Recorte Intencional)",
+          "Como a omissão de contexto altera o sentido de uma notícia",
+          "Uso estratégico de adjetivos para guiar a opinião do leitor"
+        ],
+        story: {
+          reference: "🎬 Referência Cultural: Stranger Things (1ª Temporada, Episódios 7 e 8) & Homem-Aranha (Clarim Diário).",
+          narrative: `No final da 1ª temporada de <em>Stranger Things</em>, os agentes cercam a Escola de Hawkins. Para salvar o Mike, o Dustin e o Lucas, a <strong>Onze (Eleven)</strong> usa toda a sua telecinese contra o monstro, rachando as paredes do corredor.<br><br>No dia seguinte, o jornal local publica uma nota dizendo que "jovens fora de controle destruíram a escola". No universo do <em>Homem-Aranha</em>, o editor J. Jonah Jameson faz o mesmo truque no jornal <em>Clarim Diário</em>: quando o Peter Parker impede um trem de cair da ponte (mas amassa o vagão), o jornal noticia apenas o vagão amassado!`,
+          conceptExplanation: `Na Língua Portuguesa, chamamos isso de <strong>Enquadramento e Omissão de Contexto</strong>. Quem escreve não precisa inventar uma mentira fantasiosa para manipular você: basta contar apenas metade de um fato verdadeiro e usar adjetivos negativos para transformar o herói em vilão!`,
+          storyQuiz: {
+            question: "Pela história que acabamos de ler, o que a Onze e o Homem-Aranha têm em comum nas notícias publicadas sobre eles?",
+            options: [
+              { text: "Ambos salvaram vidas em situações de perigo, mas os jornais omitiram o salvamento e divulgaram apenas os danos materiais.", isCorrect: true },
+              { text: "Ambos quebraram a escola e o metrô de propósito porque queriam assustar os moradores da cidade.", isCorrect: false },
+              { text: "Ambos são donos dos jornais da cidade e escrevem as próprias manchetes.", isCorrect: false }
+            ]
+          }
+        },
+        questionBank: [
+          {
+            question: "Desafio Principal: O Homem-Aranha segurou um ônibus escolar para evitar que caísse num buraco na avenida, mas o para-choque do ônibus ficou amassado. Qual manchete abaixo usa o truque da 'omissão de contexto' para manipular o leitor contra ele?",
+            options: [
+              { text: "Intervenção de mascarado no trânsito deixa ônibus escolar danificado e atrasa saída de estudantes.", isCorrect: true },
+              { text: "Herói evita queda de ônibus escolar em cratera, registrando apenas danos leves no para-choque.", isCorrect: false },
+              { text: "Homem-Aranha usa raios invisíveis alienígenas para derreter os pneus do ônibus escolar.", isCorrect: false }
+            ],
+            errorExplanation: "Para descobrir qual manchete usa o truque do 'recorte com omissão', procure aquela que fala algo que realmente aconteceu (o ônibus amassou e atrasou), mas ESCONDE de propósito que havia um buraco e que ele salvou as crianças!"
+          },
+          {
+            question: "Nova Tentativa: Na escola de Hawkins, a Max puxou o Lucas pelo braço com força para impedir que uma bicicleta desgovernada o atropelasse, e a mochila dele caiu no chão. Qual frase usa a 'omissão de contexto' para fazer a Max parecer culpada?",
+            options: [
+              { text: "Aluna puxa colega com força no pátio da escola e derruba todo o material escolar dele no chão.", isCorrect: true },
+              { text: "Aluna puxa colega rapidamente e evita acidente com bicicleta desgovernada no pátio.", isCorrect: false },
+              { text: "Aluna usa poderes mágicos de invisibilidade para esconder a mochila do colega.", isCorrect: false }
+            ],
+            errorExplanation: "Repare nos detalhes: a opção correta conta algo verdadeiro (ela puxou o braço e a mochila caiu), mas esconde completamente a bicicleta desgovernada!"
+          }
+        ],
+        reflectionPrompt: "Escreva abaixo com suas palavras: quando você vê uma fofoca na escola ou um corte de vídeo no TikTok acusando alguém, o que você deve se perguntar antes de julgar?"
+      },
+
+      {
+        id: "m2",
+        order: 2,
+        theme: "spider",
+        tag: "🕷️ Aranhaverso • Matemática (Frações & Porcentagem)",
+        title: "A Fórmula do Fluido de Teia",
+        xp: 20,
+        secretCode: "ARANHA50",
+        badge: { icon: "🕸️", name: "Mente Aracnídea", desc: "Calcula frações (1/4 e 3/4) e porcentagens mentalmente." },
+        topicsLearned: [
+          "Equivalência entre Frações e Porcentagens (1/2 = 50%, 1/4 = 25%, 3/4 = 75%)",
+          "Estratégia de cálculo mental: 1/4 como 'a metade da metade'",
+          "Resolução de problemas de proporção sem precisar armar contas longas"
+        ],
+        story: {
+          reference: "🎬 Referência Cultural: Homem-Aranha no Aranhaverso (2018) & Através do Aranhaverso (2023).",
+          narrative: `Em <em>Homem-Aranha: Através do Aranhaverso</em>, a Gwen Stacy e o Miles Morales precisam calibrar tanto os lançadores de teia quanto a bateria do relógio dimensional para saltar entre os mundos sem sofrer panes.<br><br>Na bancada do laboratório, a receita química de um cartucho de fluido exige dividir o espaço total em <strong>4 partes iguais (quartos)</strong>. Muita gente trava na escola quando vê uma fração como <strong>1/4</strong> ou uma porcentagem como <strong>25%</strong>, mas a Gwen ensina um atalho mental para nunca mais esquecer!`,
+          conceptExplanation: `Dividir algo por 4 (achar <strong>1/4</strong> ou <strong>25%</strong>) é simplesmente calcular <strong>a metade da metade</strong>!<br>• Se um tubo tem <strong>200 ml</strong>: a metade é 100 ml, e a metade de 100 ml é <strong>50 ml (1/4)</strong>.<br>• E quanto vale <strong>3/4 (75%)</strong>? São três partes dessas juntas: 50 + 50 + 50 = <strong>150 ml</strong>!`,
+          storyQuiz: {
+            question: "Qual é o atalho mental que a Gwen Stacy usa para encontrar 1/4 (ou 25%) de qualquer número de cabeça?",
+            options: [
+              { text: "Calcular a metade do número e, em seguida, tirar a metade novamente ('a metade da metade').", isCorrect: true },
+              { text: "Multiplicar o número por 4 e somar 25 no final.", isCorrect: false },
+              { text: "Diminuir 4 unidades do número total.", isCorrect: false }
+            ]
+          }
+        },
+        questionBank: [
+          {
+            question: "Desafio Principal: O relógio dimensional do Miles Morales tem 400 pontos de energia. Ele gastou 3/4 (75%) dessa carga num salto entre dimensões. Usando o truque da 'metade da metade', quanto sobrou (1/4 ou 25%) de energia?",
+            options: [
+              { text: "Sobraram 100 pontos de energia (metade de 400 é 200; metade de 200 é 100).", isCorrect: true },
+              { text: "Sobraram 200 pontos de energia (que representam a primeira metade).", isCorrect: false },
+              { text: "Sobraram 300 pontos de energia (que correspondem a 3/4 da carga).", isCorrect: false }
+            ],
+            errorExplanation: "Vamos fazer passo a passo! Se a bateria cheia tem 400 pontos e ele gastou 3/4, sobrou 1/4 (um quarto). Para achar 1/4 de 400: primeiro tiramos a metade de 400 (que dá 200) e depois tiramos a metade de 200 (que dá 100!)."
+          },
+          {
+            question: "Nova Tentativa: Peter Parker comprou um kit de peças eletrônicas que custava R$ 80,00, mas ganhou um desconto de 1/4 (25%) do valor. De quantos reais foi esse desconto?",
+            options: [
+              { text: "O desconto foi de R$ 20,00 (pois a metade de 80 é 40, e a metade de 40 é 20).", isCorrect: true },
+              { text: "O desconto foi de R$ 40,00 (pois é a metade de 80).", isCorrect: false },
+              { text: "O desconto foi de R$ 60,00 (pois são três partes de 20).", isCorrect: false }
+            ],
+            errorExplanation: "Lembre-se: 1/4 (25%) é a metade da metade! Pegue o 80: a metade de 80 é 40. Agora tire a metade de 40: dá 20! Portanto, 1/4 de 80 reais é R$ 20,00."
+          }
+        ],
+        reflectionPrompt: "Crie você mesma um exemplo rápido: escolha um número par (como 120 ou 160) e escreva abaixo quanto é a metade (50%) e quanto é a metade da metade (1/4 ou 25%) dele!"
+      },
+
+      {
+        id: "m3",
+        order: 3,
+        theme: "stitch",
+        tag: "🛸 Exp. 626 • Ciências (Química e Matéria)",
+        title: "As Misturas Malucas do Dr. Jumba",
+        xp: 20,
+        secretCode: "OHANA626",
+        badge: { icon: "🛸", name: "Cientista 626", desc: "Diferencia misturas físicas de transformações químicas." },
+        topicsLearned: [
+          "Misturas Homogêneas (1 única fase visível) e Heterogêneas (2 ou mais fases)",
+          "Fenômenos Físicos vs. Transformações Químicas",
+          "Critério central da reação química: formação de novas substâncias"
+        ],
+        story: {
+          reference: "🎬 Referência Cultural: Lilo & Stitch (Filme de 2002 e Série Animada — Os Experimentos de Jumba).",
+          narrative: `Em <em>Lilo & Stitch</em>, o cientista alienígena Dr. Jumba Jookiba vive fazendo experiências na cozinha da Lilo e da Nani. Às vezes o Stitch mistura água com sal ou joga óleo na água; outras vezes ele esquece uma torrada no forno até sair fumaça preta e virar carvão!<br><br>Em Ciências no 6º ano, aprendemos a olhar para essas bagunças com olhos de cientista para responder: <strong>quando temos apenas uma Mistura Física e quando acontece uma Transformação Química?</strong>`,
+          conceptExplanation: `• <strong>Mistura Física (Sem substância nova):</strong> Se você dissolve sal na água, fica tudo com 1 aspecto só (<strong>Mistura Homogênea</strong>). Se junta água e óleo, você vê 2 camadas separadas (<strong>Mistura Heterogênea</strong>). Em ambas, a água continua sendo água!<br>• <strong>Transformação Química (Nasce uma substância nova!):</strong> Quando o pão queima ou um bolo assa, o calor provoca uma reação que cria <strong>novas substâncias</strong> com propriedades diferentes.`,
+          storyQuiz: {
+            question: "De acordo com a Ciência que vimos na cozinha da Lilo, qual é o sinal verdadeiro de que aconteceu uma Transformação Química?",
+            options: [
+              { text: "O surgimento de uma ou mais substâncias novas, com características diferentes das que existiam antes.", isCorrect: true },
+              { text: "O simples fato de misturar dois líquidos transparentes num mesmo copo.", isCorrect: false },
+              { text: "O derretimento de uma pedra de gelo que vira água líquida.", isCorrect: false }
+            ]
+          }
+        },
+        questionBank: [
+          {
+            question: "Desafio Principal: O Stitch fez três experimentos: (1) misturou água e óleo; (2) queimou uma folha de papel até virar cinzas e fumaça; (3) dissolveu açúcar na água. Em qual deles ocorreu uma Transformação Química?",
+            options: [
+              { text: "No experimento (2), pois a queima do papel formou novas substâncias (cinzas, carvão e gases).", isCorrect: true },
+              { text: "No experimento (3), pois o açúcar ficou invisível na água e deixou de existir.", isCorrect: false },
+              { text: "No experimento (1), pois a água e o óleo ficaram separados em duas fases.", isCorrect: false }
+            ],
+            errorExplanation: "Pense na regra de ouro: dissolver açúcar na água (3) é só uma mistura homogênea. Água e óleo (1) é mistura heterogênea. Já queimar o papel (2) cria cinzas e fumaça — substâncias totalmente novas! Isso é Transformação Química."
+          },
+          {
+            question: "Nova Tentativa: A Nani deixou um prego de ferro no quintal tomando chuva por semanas até criar uma camada avermelhada que esfarela (ferrugem), e na cozinha ela cortou uma maçã ao meio. Onde houve Transformação Química?",
+            options: [
+              { text: "Na formação da ferrugem no prego, pois o ferro reagiu com o ar e a água formando uma nova substância.", isCorrect: true },
+              { text: "No ato de partir a maçã ao meio com a faca, pois mudou o tamanho da fruta.", isCorrect: false },
+              { text: "Em nenhum dos dois, pois a ferrugem é apenas poeira grudada no ferro.", isCorrect: false }
+            ],
+            errorExplanation: "Cortar uma fruta muda apenas o formato físico dela. Já a ferrugem (óxido de ferro) é uma substância nova que surgiu da reação química entre o ferro, o oxigênio do ar e a umidade!"
+          }
+        ],
+        reflectionPrompt: "Cite 1 exemplo de Mistura (homogênea ou heterogênea) e 1 exemplo de Transformação Química que você já viu acontecer na cozinha da sua casa:"
+      },
+
+      {
+        id: "m4",
+        order: 4,
+        theme: "futuro_sociedade",
+        tag: "🧭 Bússola do Futuro • O Mapa do Ensino Médio",
+        title: "Escolas que Parecem Universidades",
+        xp: 20,
+        secretCode: "FUTURO13",
+        badge: { icon: "🧭", name: "Viajante do Futuro", desc: "Conhece as escolas técnicas e federais públicas do Rio de Janeiro." },
+        topicsLearned: [
+          "O que são Escolas Técnicas e Federais Públicas (IFRJ, CEFET/RJ, Pedro II e FAETEC)",
+          "Como funciona o Ensino Médio Integrado ao Técnico",
+          "O que é um Edital Público, prova seletiva no 9º ano e pedido de isenção de taxa"
+        ],
+        story: {
+          reference: "🎬 Referência Cultural: A Escola Brooklyn Visions de Miles Morales (Aranhaverso) e a Rede Federal/Estadual no RJ.",
+          narrative: `Em <em>Homem-Aranha no Aranhaverso</em>, o Miles Morales estuda em uma escola cheia de laboratórios, projetos de ciências, artes e tecnologia. Muita gente acha que isso só existe em filme ou em colégios particulares caríssimos, mas aqui mesmo no Rio de Janeiro existem escolas públicas gratuitas exatamente assim!<br><br>Instituições como o <strong>IFRJ, CEFET/RJ, Colégio Pedro II e FAETEC</strong> oferecem um Ensino Médio de altíssima qualidade, onde você pode estudar matérias comuns junto com cursos incríveis (Informática, Biotecnologia, Produção Cultural, Química, Meio Ambiente, Eletrônica) e fazer pesquisa em laboratórios reais!`,
+          conceptExplanation: `<strong>Como funciona na vida real:</strong><br>1. As aulas são <strong>100% públicas e gratuitas</strong> (não têm mensalidade!).<br>2. Os cursos variam conforme o campus/unidade.<br>3. Para entrar no 1º ano do Ensino Médio, você faz uma prova seletiva quando estiver no <strong>9º ano</strong>. Todo ano sai um documento oficial chamado <strong>Edital</strong> (alguns têm uma pequena taxa de inscrição para a prova, mas todos garantem o direito de pedir <strong>Isenção da Taxa</strong> para não pagar nada!).`,
+          storyQuiz: {
+            question: "Por que conhecer o IFRJ, CEFET/RJ, Colégio Pedro II e FAETEC agora aos 13 anos (no 6º ano) é uma grande vantagem?",
+            options: [
+              { text: "Porque você ganha mais de 3 anos até o 9º ano para construir sua base nas matérias com calma e acompanhar os editais sem pressa.", isCorrect: true },
+              { text: "Porque a prova de entrada para o Ensino Médio acontece apenas no 6º ano.", isCorrect: false },
+              { text: "Porque é preciso juntar dinheiro durante 3 anos para pagar as mensalidades dessas escolas.", isCorrect: false }
+            ]
+          }
+        },
+        questionBank: [
+          {
+            question: "Desafio Principal: Qual afirmação explica corretamente como um estudante ingressa e estuda no Ensino Médio dessas instituições (IFRJ, CEFET/RJ, Pedro II ou FAETEC)?",
+            options: [
+              { text: "O ensino é gratuito e o ingresso ocorre por processo seletivo no 9º ano, cujas datas, cursos por campus e pedidos de isenção da taxa de inscrição saem no edital anual.", isCorrect: true },
+              { text: "São escolas particulares que cobram mensalidade todo mês, mas dão desconto para quem gosta de ciências.", isCorrect: false },
+              { text: "Não existe prova nem inscrição: basta ter 18 anos completos para começar o Ensino Médio lá.", isCorrect: false }
+            ],
+            errorExplanation: "Lembre-se dos três pontos principais: (1) São escolas públicas, logo não têm mensalidade; (2) A entrada para o Ensino Médio é feita no 9º ano; (3) Tudo é explicado no Edital anual de cada instituição, incluindo como pedir isenção da taxa da prova!"
+          },
+          {
+            question: "Nova Tentativa: Se uma família quiser saber quais cursos técnicos existem no campus mais próximo de casa e como pedir isenção da taxa da prova no 9º ano, qual documento oficial da instituição ela deve consultar?",
+            options: [
+              { text: "O Edital do Processo Seletivo publicado no site oficial da instituição (como IFRJ, CEFET, Pedro II ou FAETEC).", isCorrect: true },
+              { text: "Qualquer corrente de fofoca em redes sociais, pois as regras nunca mudam de um ano para o outro.", isCorrect: false },
+              { text: "Um contrato de mensalidade bancária, já que os cursos técnicos integrados são pagos por mês.", isCorrect: false }
+            ],
+            errorExplanation: "A palavra-chave da vida estudantil é EDITAL! É no Edital oficial de cada escola que estão as regras verdadeiras, as vagas de cada unidade e o passo a passo para pedir isenção da inscrição."
+          }
+        ],
+        reflectionPrompt: "Se você pudesse visitar uma dessas escolas hoje e conhecer um laboratório (Jogos/Informática, Cinema/Cultura, Biologia/Química, Robótica...), qual área você escolheria ver primeiro e por quê?"
+      },
+
+      // ---------------- FASE 2: APROFUNDAMENTO 6º ANO ----------------
+      {
+        id: "m5",
+        order: 5,
+        theme: "hawkins",
+        tag: "🧇 Hawkins • Português (Tirinhas & Ironia)",
+        title: "O Sarcasmo da Max e da Erica",
+        xp: 25,
+        secretCode: "MAX1986",
+        badge: { icon: "🎧", name: "Detector de Ironia", desc: "Interpreta o humor e a ironia cruzando texto e imagem." },
+        topicsLearned: [
+          "Conceito de Ironia (dizer o oposto do que se pensa com intenção crítica ou de humor)",
+          "Cruzamento entre Linguagem Verbal (palavras) e Não Verbal (expressões faciais e cenário)",
+          "Como interpretar tirinhas em quadrinhos sem cair na leitura literal"
+        ],
+        story: {
+          reference: "🎬 Referência Cultural: Stranger Things (3ª Temporada — Erica nos dutos do Starcourt Mall & 4ª Temporada — Max).",
+          narrative: `Na 3ª temporada de <em>Stranger Things</em>, quando o Dustin e o Steve pedem para a <strong>Erica Sinclair</strong> entrar num duto de ar apertado e perigoso dizendo que vai ser "super tranquilo", ela olha para eles com cara de deboche. Já a <strong>Max</strong> é especialista em soltar frases irônicas quando o grupo está no meio do maior perigo.<br><br>Nas provas de Português do 6º ano, as <strong>tirinhas em quadrinhos</strong> usam exatamente esse recurso: o personagem diz uma frase positiva no balão de fala, mas o desenho mostra um desastre acontecendo!`,
+          conceptExplanation: `Para entender uma tirinha com <strong>ironia</strong>, nunca leia só o balão de texto isolado! Some sempre:<br><strong>Texto Verbal (Fala positiva) + Imagem Não Verbal (Rosto bravo/triste ou cenário caótico) = Ironia!</strong>`,
+          storyQuiz: {
+            question: "O que caracteriza o uso da ironia em um diálogo ou tirinha?",
+            options: [
+              { text: "Dizer o contrário do que realmente está acontecendo ou do que se sente, gerando humor ou crítica.", isCorrect: true },
+              { text: "Escrever palavras difíceis do dicionário sem saber o significado delas.", isCorrect: false },
+              { text: "Descrever exatamente o que está na imagem de forma 100% literal e séria.", isCorrect: false }
+            ]
+          }
+        },
+        questionBank: [
+          {
+            question: "Desafio Principal: Em uma tirinha, um personagem leva um banho de lama de um carro que passa na poça d'água, perde o ônibus e, todo sujo e de braços cruzados, diz: 'Comecei o dia com uma sorte maravilhosa!'. Como o sentido dessa tirinha é construído?",
+            options: [
+              { text: "Pelo contraste entre a fala positiva ('sorte maravilhosa') e a imagem negativa (sujo de lama e sem ônibus), revelando ironia.", isCorrect: true },
+              { text: "Pela felicidade real do personagem, que comemorou o fato de ter perdido o ônibus na chuva.", isCorrect: false },
+              { text: "Por um erro do desenhista, que trocou o balão de fala sem perceber.", isCorrect: false }
+            ],
+            errorExplanation: "Observe as duas linguagens juntas: as palavras dizem 'sorte maravilhosa', mas o desenho mostra lama, atraso e braços cruzados. Quando a imagem contradiz a fala de propósito, temos a ironia!"
+          },
+          {
+            question: "Nova Tentativa: No Mundo Invertido, cercado por cipós gosmentos e trovões, Steve olha para o Dustin com cara de pavor e diz: 'Ótimo lugar para passar as férias de verão!'. O que o Steve realmente quis transmitir com essa frase?",
+            options: [
+              { text: "Ele usou a ironia para destacar o quanto aquele lugar é assustador e nada parecido com férias.", isCorrect: true },
+              { text: "Ele convidou o Dustin para montar uma barraca de praia e descansar no Mundo Invertido.", isCorrect: false },
+              { text: "Ele esqueceu em que estação do ano eles estavam.", isCorrect: false }
+            ],
+            errorExplanation: "Como o Steve está com 'cara de pavor' num lugar cheio de monstros, falar em 'férias de verão' é dizer o oposto do que ele sente — ou seja, pura ironia!"
+          }
+        ],
+        reflectionPrompt: "Invente uma frase irônica que você diria se a internet caísse bem no último segundo de uma partida ou episódio emocionante:"
+      },
+
+      {
+        id: "m6",
+        order: 6,
+        theme: "spider",
+        tag: "🕷️ Aranhaverso • Matemática (Expressões Numéricas)",
+        title: "O Código do Colisor Dimensional",
+        xp: 25,
+        secretCode: "TEIA2099",
+        badge: { icon: "⚡", name: "Hacker Dimensional", desc: "Domina a ordem de prioridade nas expressões numéricas." },
+        topicsLearned: [
+          "Hierarquia das Operações em Expressões Numéricas",
+          "Por que Parênteses ( ) têm prioridade máxima",
+          "Por que Multiplicação (×) e Divisão (÷) vêm antes de Soma (+) e Subtração (-)"
+        ],
+        story: {
+          reference: "🎬 Referência Cultural: Homem-Aranha: Através do Aranhaverso (QG da Sociedade Aranha de Miguel O'Hara / Homem-Aranha 2099).",
+          narrative: `No QG do Homem-Aranha 2099, os portais dimensionais são travados por códigos matemáticos chamados <strong>Expressões Numéricas</strong>. Se você ler a conta <code>10 + 2 × 5</code> da esquerda para a direita como se fosse um texto comum, vai fazer 10 + 2 = 12 e depois 12 × 5 = 60 — e o alarme vai disparar!<br><br>Por que na Matemática o resultado certo de <code>10 + 2 × 5</code> é <strong>20</strong>? Porque a multiplicação <code>2 × 5</code> significa "dois pacotes fechados de 5" (que valem 10). Você não pode misturar o 10 solto com o número 2 antes de abrir o pacote da multiplicação!`,
+          conceptExplanation: `<strong>A Fila VIP das Expressões Numéricas:</strong><br>🥇 <strong>1º Lugar: Parênteses ( )</strong> — Resolva tudo o que está dentro deles primeiro!<br>🥈 <strong>2º Lugar: Multiplicação (×) e Divisão (÷)</strong> — Sempre antes de somar ou diminuir.<br>🥉 <strong>3º Lugar: Soma (+) e Subtração (-)</strong> — Ficam para o final!`,
+          storyQuiz: {
+            question: "Em uma expressão numérica que tem soma (+), multiplicação (×) e parênteses ( ), qual operação deve ser resolvida em PRIMEIRO lugar?",
+            options: [
+              { text: "A operação que estiver dentro dos parênteses ( ).", isCorrect: true },
+              { text: "Qualquer conta que aparecer primeiro na ponta esquerda da linha.", isCorrect: false },
+              { text: "A soma que estiver fora dos parênteses.", isCorrect: false }
+            ]
+          }
+        },
+        questionBank: [
+          {
+            question: "Desafio Principal: Qual é o código correto da expressão  20 - 2 × (3 + 4)  respeitando a Fila VIP?",
+            options: [
+              { text: "O resultado é 6 (pois fazemos o parêntese 3 + 4 = 7; depois a multiplicação 2 × 7 = 14; e por fim 20 - 14 = 6).", isCorrect: true },
+              { text: "O resultado é 126 (pois fazemos 20 - 2 = 18 e depois multiplicamos por 7).", isCorrect: false },
+              { text: "O resultado é 18 (pois fazemos 2 × 3 = 6, tiramos de 20 e somamos 4).", isCorrect: false }
+            ],
+            errorExplanation: "Olhe a Fila VIP: em 20 - 2 × (3 + 4), primeiro resolvemos o parêntese: (3 + 4) vira 7. A conta fica: 20 - 2 × 7. Agora, quem tem prioridade entre subtração (-) e multiplicação (×)? A multiplicação! Fazemos 2 × 7 = 14. Por último: 20 - 14 = 6!"
+          },
+          {
+            question: "Nova Tentativa: Quanto vale a expressão numérica  15 + 3 × (10 - 6) ?",
+            options: [
+              { text: "Vale 27 (pois o parêntese dá 10 - 6 = 4; depois a multiplicação 3 × 4 = 12; e por último a soma 15 + 12 = 27).", isCorrect: true },
+              { text: "Vale 72 (pois somamos 15 + 3 = 18 e multiplicamos pelo resultado do parêntese 4).", isCorrect: false },
+              { text: "Vale 39 (pois multiplicamos 3 × 10 = 30, somamos 15 e tiramos 6).", isCorrect: false }
+            ],
+            errorExplanation: "Passo 1 (Parêntese): 10 - 6 = 4. A conta vira 15 + 3 × 4. Passo 2 (Multiplicação antes da soma!): 3 × 4 = 12. Passo 3 (Soma final): 15 + 12 = 27!"
+          }
+        ],
+        reflectionPrompt: "Explique rapidinho como se estivesse ensinando uma amiga da sua sala: por que na conta 10 + 3 × 4 o resultado dá 22 e não 52?"
+      },
+
+      {
+        id: "m7",
+        order: 7,
+        theme: "stitch",
+        tag: "🛸 Exp. 626 • Ciências (Células & Sistema Nervoso)",
+        title: "O Segredo Biológico do 'Sentido Aranha'",
+        xp: 25,
+        secretCode: "NEURONIO626",
+        badge: { icon: "🧠", name: "Mestre dos Reflexos", desc: "Compreende células, neurônios, ações voluntárias e atos reflexos." },
+        topicsLearned: [
+          "Células como unidades fundamentais de todos os seres vivos",
+          "Neurônios e a transmissão de impulsos nervosos elétricos",
+          "Diferença entre Ação Voluntária (cérebro) e Ato Reflexo (medula espinhal)"
+        ],
+        story: {
+          reference: "🎬 Referência Cultural: O reflexo alienígena do Stitch e o 'Arrepio/Sentido Aranha' de Peter Parker.",
+          narrative: `Quando um objeto voa na direção do Homem-Aranha ou do Stitch, o corpo deles desvia em uma fração de segundo. Na Biologia do 6º ano, descobrimos que o nosso próprio corpo possui uma rede de comunicação ultrarrápida formada por células especiais chamadas <strong>neurônios</strong>!<br><br>Mas existe um detalhe fascinante: nem todo movimento que fazemos espera o nosso cérebro pensar. Quando você encosta sem querer numa panela quente, sua mão puxa sozinha antes mesmo de você pensar "ai, está quente!". Como isso acontece?`,
+          conceptExplanation: `• <strong>Ação Voluntária (Cérebro):</strong> Quando você decide chutar uma bola ou escrever, o <strong>cérebro</strong> processa a informação e envia a ordem consciente aos músculos.<br>• <strong>Ato Reflexo (Atalho da Medula Espinhal):</strong> Diante de um perigo imediato (como queimadura ou espetada), o sinal dos neurônios vai até a <strong>Medula Espinhal</strong> (dentro da coluna), que dispara a ordem de puxar a mão na hora para proteger o corpo!`,
+          storyQuiz: {
+            question: "Como se chamam as células especializadas do Sistema Nervoso responsáveis por transmitir mensagens (impulsos nervosos) pelo corpo?",
+            options: [
+              { text: "Neurônios.", isCorrect: true },
+              { text: "Glóbulos vermelhos.", isCorrect: false },
+              { text: "Cloroplastos.", isCorrect: false }
+            ]
+          }
+        },
+        questionBank: [
+          {
+            question: "Desafio Principal: Qual é a diferença entre o comando de uma Ação Voluntária (como escolher pegar um livro) e o comando de um Ato Reflexo (como puxar a mão ao encostar num espinho)?",
+            options: [
+              { text: "A ação voluntária é decidida conscientemente pelo cérebro; já o ato reflexo é um atalho rápido comandado pela medula espinhal para proteger o corpo.", isCorrect: true },
+              { text: "O ato reflexo não utiliza neurônios nem sistema nervoso, funcionando apenas pelos ossos.", isCorrect: false },
+              { text: "O ato reflexo é mais lento que a ação voluntária, pois exige refletir bastante antes de mover o braço.", isCorrect: false }
+            ],
+            errorExplanation: "Pense na velocidade de emergência: se o sinal tivesse que ir até o cérebro, ser analisado com calma e voltar, você se queimaria muito mais! Por isso o Ato Reflexo usa o atalho da Medula Espinhal."
+          },
+          {
+            question: "Nova Tentativa: Quando o médico bate de leve com um martelinho de borracha abaixo do joelho de um paciente e a perna dá um chute rápido involuntário, ou quando piscamos o olho automaticamente se um cisco se aproxima, estamos observando:",
+            options: [
+              { text: "Atos reflexos, que são respostas automáticas e rápidas de proteção coordenadas pelo sistema nervoso.", isCorrect: true },
+              { text: "Ações voluntárias planejadas com antecedência pela pessoa.", isCorrect: false },
+              { text: "Transformações químicas dos ossos da perna.", isCorrect: false }
+            ],
+            errorExplanation: "Sempre que a resposta muscular é automática, involuntária e ultrarrápida para proteger o organismo, chamamos de Ato Reflexo!"
+          }
+        ],
+        reflectionPrompt: "Conte uma situação que já aconteceu com você em que o seu corpo reagiu no susto (Ato Reflexo) antes mesmo de você parar para pensar:"
+      },
+
+      {
+        id: "m8",
+        order: 8,
+        theme: "futuro_sociedade",
+        tag: "🧭 Bússola do Futuro • Olimpíadas Científicas",
+        title: "O Segredo das Olimpíadas e do PIC Jr.",
+        xp: 25,
+        secretCode: "MEDALHA13",
+        badge: { icon: "🥇", name: "Cientista Júnior", desc: "Conhece a OBMEP e o caminho da Iniciação Científica no Ensino Fundamental." },
+        topicsLearned: [
+          "O que são as Olimpíadas Científicas escolares (OBMEP, OBA, ONC)",
+          "Divisão de níveis: Nível 1 exclusivo para alunos do 6º e 7º ano",
+          "Como funciona o acesso ao PIC Jr. (Iniciação Científica Júnior) para medalhistas"
+        ],
+        story: {
+          reference: "🎬 Referência Cultural: O Clube de Ciências de Dustin, Mike, Lucas e Will em Stranger Things.",
+          narrative: `Em <em>Stranger Things</em>, os meninos participam da Feira de Ciências da escola e ganham prêmios resolvendo desafios. Aqui no Brasil, estudantes a partir do <strong>6º ano</strong> podem participar gratuitamente de competições nacionais chamadas <strong>Olimpíadas Científicas</strong> — como a <strong>OBMEP</strong> (Matemática), a <strong>OBA</strong> (Astronomia e Foguetes) e a <strong>ONC</strong> (Ciências)!`,
+          conceptExplanation: `<strong>Como funciona a jornada real na OBMEP:</strong><br>1. <strong>Sem risco no boletim:</strong> O Nível 1 é só para 6º e 7º ano. A prova serve para treinar raciocínio lógico e perder o nervosismo para exames futuros!<br>2. <strong>Premiações e PIC Jr.:</strong> Quem passa para a 2ª fase e conquista <strong>medalha nacional</strong> estudando em escola pública é convidado para o <strong>PIC Jr. (Programa de Iniciação Científica Júnior)</strong>, que oferece aulas especiais e, conforme as regras anuais do CNPq, uma bolsa de incentivo!`,
+          storyQuiz: {
+            question: "Para quais séries escolares é voltado o 'Nível 1' da OBMEP?",
+            options: [
+              { text: "Exclusivamente para estudantes do 6º e do 7º ano do Ensino Fundamental.", isCorrect: true },
+              { text: "Apenas para estudantes do último ano da faculdade.", isCorrect: false },
+              { text: "Somente para alunos do 3º ano do Ensino Médio.", isCorrect: false }
+            ]
+          }
+        },
+        questionBank: [
+          {
+            question: "Desafio Principal: Qual afirmação descreve corretamente os benefícios e as regras de participação em olimpíadas escolares como a OBMEP no 6º ano?",
+            options: [
+              { text: "Participar desenvolve o raciocínio sem prejudicar a nota do boletim, e os estudantes da rede pública que conquistam medalha nacional podem ingressar no programa PIC Jr.", isCorrect: true },
+              { text: "Se o estudante errar questões na olimpíada, ele perde pontos na média de Matemática da escola e pode ficar de recuperação.", isCorrect: false },
+              { text: "Basta assinar o nome na prova da 1ª fase para receber uma bolsa em dinheiro automaticamente no mês seguinte.", isCorrect: false }
+            ],
+            errorExplanation: "Atenção aos dois pontos: primeiro, olimpíada científica NUNCA tira pontos do boletim escolar! Segundo, o convite para o PIC Jr. é destinado aos alunos que avançam de fase e ganham medalha nacional."
+          },
+          {
+            question: "Nova Tentativa: Além da possibilidade de premiações, por que fazer provas como a OBMEP, OBA ou ONC desde o 6º ano ajuda muito quem planeja fazer a prova do IFRJ, CEFET, Pedro II ou FAETEC no 9º ano?",
+            options: [
+              { text: "Porque acostuma o estudante com o formato de questões criativas e gerenciamento de tempo de prova sem pressão.", isCorrect: true },
+              { text: "Porque as escolas técnicas proíbem a inscrição de quem nunca ganhou medalha de ouro.", isCorrect: false },
+              { text: "Porque substitui todas as matérias da escola regular.", isCorrect: false }
+            ],
+            errorExplanation: "Treinar em olimpíadas desde o 6º ano faz você ganhar experiência e tranquilidade emocional em provas desafiadoras, chegando no 9º ano muito mais confiante!"
+          }
+        ],
+        reflectionPrompt: "Se você fosse participar de uma Olimpíada ou Feira Escolar este ano, qual tema você acharia mais legal explorar (Astronomia/Espaço, Matemática/Lógica, Biologia/Natureza ou História)?"
+      },
+
+      // ---------------- FASE 3: CONSCIÊNCIA DE CLASSE & SOCIEDADE ----------------
+      {
+        id: "m9",
+        order: 9,
+        theme: "futuro_sociedade",
+        tag: "✊ Sociedade • Trabalho & Consciência de Classe",
+        title: "O Herói que Paga Aluguel e Pega Metrô",
+        xp: 30,
+        secretCode: "CLASSE13",
+        badge: { icon: "✊", name: "Olhar de Classe", desc: "Compreende o valor da classe trabalhadora e as origens da desigualdade." },
+        topicsLearned: [
+          "Diferença entre quem produz a riqueza pelo trabalho e como a renda é distribuída",
+          "Crítica ao mito de que a pobreza é causada por 'falta de esforço'",
+          "Valorização das profissões essenciais da classe trabalhadora"
+        ],
+        story: {
+          reference: "🎬 Referência Cultural: Homem-Aranha 2 (2004 — Peter Parker trabalhando como entregador e fotógrafo freelancer) & Aranhaverso.",
+          narrative: `Ao contrário de heróis bilionários dos quadrinhos, o <strong>Peter Parker</strong>, a Tia May e a família do <strong>Miles Morales</strong> fazem parte da <strong>classe trabalhadora</strong>. Em <em>Homem-Aranha 2</em>, o Peter trabalha entregando pizzas contra o relógio, tira fotos arriscando a vida para o jornal <em>Clarim Diário</em>, pega metrô lotado e mesmo assim mal consegue pagar o aluguel!<br><br>Enquanto isso, o dono do jornal (J. Jonah Jameson) paga valores baixíssimos pelas fotos do Peter e lucra alto com as vendas. Essa história nos ajuda a olhar para o mundo real: por que milhões de brasileiros acordam às 5h da manhã, trabalham duro o dia inteiro e ainda enfrentam dificuldades financeiras?`,
+          conceptExplanation: `Ter <strong>Consciência de Classe</strong> é compreender duas coisas fundamentais:<br>1. Tudo o que faz a sociedade funcionar (transporte, limpeza, alimentação, saúde, educação, construção) é produzido pela <strong>classe trabalhadora</strong>.<br>2. A desigualdade social não acontece porque quem é pobre "não se esforça"; ela acontece porque a riqueza produzida e as oportunidades históricas são distribuídas de forma muito desigual!`,
+          storyQuiz: {
+            question: "O que a rotina de trabalho do Peter Parker e da Tia May mostra em comparação com o discurso de que 'basta trabalhar muito para ficar rico'?",
+            options: [
+              { text: "Mostra que milhões de pessoas trabalham intensamente em funções essenciais, mas recebem uma parte pequena da riqueza que ajudam a produzir.", isCorrect: true },
+              { text: "Mostra que o Peter Parker continua sem dinheiro porque não gosta de trabalhar nem de estudar.", isCorrect: false },
+              { text: "Mostra que apenas o dono do jornal trabalha de verdade na empresa.", isCorrect: false }
+            ]
+          }
+        },
+        questionBank: [
+          {
+            question: "Desafio Principal: Compare dois trabalhadores: um profissional da limpeza urbana que trabalha 9 horas por dia sob o sol e recebe um salário baixo, e um herdeiro de uma grande fortuna. Por que é incorreto dizer que a diferença de renda entre eles se deve 'apenas ao esforço individual'?",
+            options: [
+              { text: "Porque o esforço diário do trabalhador da limpeza é imenso; a diferença salarial decorre de estruturas históricas e de como a economia remunera de forma desigual o trabalho e o patrimônio.", isCorrect: true },
+              { text: "Porque o salário pago no mercado mede com perfeição a quantidade de suor e cansaço de cada pessoa.", isCorrect: false },
+              { text: "Porque profissões como limpeza urbana, transporte e cozinha não têm utilidade para o funcionamento de uma cidade.", isCorrect: false }
+            ],
+            errorExplanation: "Reflita: se o salário fosse medido apenas pelo cansaço físico e pelas horas trabalhadas, os trabalhadores braçais e essenciais seriam os mais bem pagos do país! A desigualdade existe por fatores históricos e econômicos na divisão da renda."
+          },
+          {
+            question: "Nova Tentativa: Se todos os trabalhadores essenciais de uma cidade (motoristas de ônibus, garis, enfermeiros, professores, caixas de mercado e cozinheiros) parassem por uma semana, o que ficaria evidente?",
+            options: [
+              { text: "Ficaria evidente que a cidade inteira depende diretamente da classe trabalhadora para funcionar e produzir riqueza todos os dias.", isCorrect: true },
+              { text: "Nada mudaria na rotina da cidade, pois essas funções podem ser substituídas sem esforço.", isCorrect: false },
+              { text: "Apenas os bairros distantes sentiriam falta desses serviços.", isCorrect: false }
+            ],
+            errorExplanation: "Sem a classe trabalhadora, nenhuma empresa, hospital, escola ou comércio abre as portas! Reconhecer isso é a base do respeito e da consciência de classe."
+          }
+        ],
+        reflectionPrompt: "Pense na história dos seus pais, avós ou familiares: por que devemos ter orgulho de vir de uma família trabalhadora e defender direitos e salários dignos para quem trabalha?"
+      },
+
+      {
+        id: "m10",
+        order: 10,
+        theme: "futuro_sociedade",
+        tag: "✊ Sociedade • Direitos Humanos & História",
+        title: "Os Trailers de Hawkins e o Bode Expiatório",
+        xp: 30,
+        secretCode: "DEMOCRACIA",
+        badge: { icon: "🛡️", name: "Guardiã dos Direitos", desc: "Identifica o mecanismo do bode expiatório e defende a democracia e os direitos humanos." },
+        topicsLearned: [
+          "O que é o mecanismo social do 'Bode Expiatório'",
+          "Como discursos autoritários usam o medo e o preconceito para manipular multidões",
+          "A importância dos Direitos Humanos e do direito de defesa na Democracia"
+        ],
+        story: {
+          reference: "🎬 Referência Cultural: Stranger Things (4ª Temporada — A perseguição de Jason contra Eddie Munson no Parque de Trailers).",
+          narrative: `Na 4ª temporada de <em>Stranger Things</em>, vemos uma divisão social clara em Hawkins: de um lado, as mansões de famílias ricas; do outro, o parque de trailers onde moram a Max e o <strong>Eddie Munson</strong>. Quando assassinatos misteriosos acontecem, o atleta rico e popular <strong>Jason</strong> usa um microfone no ginásio para inflamar o medo da população e acusar o Eddie sem nenhuma prova!<br><br>Por que a multidão acreditou tão rápido no Jason e saiu caçando o Eddie? Porque o Eddie era pobre, morava num trailer e se vestia diferente! Na História e na Política, esse truque perigoso tem nome: criação de um <strong>Bode Expiatório</strong>.`,
+          conceptExplanation: `<strong>Como funciona a manipulação pelo medo:</strong><br>Movimentos autoritários e fascistas ao longo da história usam crises para apontar um "culpado fácil" (geralmente grupos vulneráveis, pobres, imigrantes ou minorias que já sofrem preconceito). Assim, eles desviam a atenção dos problemas reais e convencem as pessoas a abrir mão das leis, da investigação justa e dos <strong>Direitos Humanos</strong>!`,
+          storyQuiz: {
+            question: "Na 4ª temporada de Stranger Things, qual instrumento o personagem Jason utilizou para convencer os moradores a perseguirem o Eddie sem provas?",
+            options: [
+              { text: "Explorou o medo coletivo das pessoas e o preconceito que já existia contra um jovem pobre e diferente.", isCorrect: true },
+              { text: "Apresentou laudos científicos detalhados e gravações comprovadas pela polícia.", isCorrect: false },
+              { text: "Convidou o Eddie para um debate democrático e respeitoso na escola.", isCorrect: false }
+            ]
+          }
+        },
+        questionBank: [
+          {
+            question: "Desafio Principal: Quando surge um discurso político ou na internet culpando um grupo vulnerável (como moradores de periferias ou minorias) por todos os problemas sociais e pedindo violência sem julgamento justo, por que essa atitude ameaça a democracia?",
+            options: [
+              { text: "Porque substitui a investigação de provas e os Direitos Humanos pelo preconceito e pela perseguição autoritária, usando bodes expiatórios.", isCorrect: true },
+              { text: "Porque em momentos de medo é sempre mais seguro condenar rapidamente quem tem menos dinheiro antes de investigar.", isCorrect: false },
+              { text: "Porque as leis de uma democracia servem apenas para proteger pessoas famosas e influentes como o Jason.", isCorrect: false }
+            ],
+            errorExplanation: "Em uma Democracia com Direitos Humanos, TODA pessoa tem direito à presunção de inocência e a um julgamento baseado em provas reais. Aceitar perseguições baseadas em preconceito e medo é abrir a porta para o autoritarismo."
+          },
+          {
+            question: "Nova Tentativa: Se você estivesse no ginásio de Hawkins ouvindo o discurso inflamado do Jason acusando o Eddie Munson, qual pergunta demonstraria verdadeiro pensamento crítico?",
+            options: [
+              { text: "'Quais são as provas concretas dessa acusação, ou estamos julgando o Eddie apenas pelo lugar onde ele mora e pelo estilo dele?'", isCorrect: true },
+              { text: "'Como o Jason é popular e fala bem no microfone, não precisamos verificar se o que ele diz é verdade.'", isCorrect: false },
+              { text: "'Quem mora no parque de trailers não deveria ter direito de se explicar.'", isCorrect: false }
+            ],
+            errorExplanation: "Pensamento crítico é não se deixar levar pelo grito da multidão nem pela aparência de quem acusa: é exigir evidências e separar fatos de preconceitos!"
+          }
+        ],
+        reflectionPrompt: "Por que julgar o caráter de uma pessoa pela condição financeira, pelo bairro onde mora ou pelo estilo dela é uma armadilha perigosa?"
+      },
+
+      {
+        id: "m11",
+        order: 11,
+        theme: "futuro_sociedade",
+        tag: "✊ Sociedade • Empatia & Direitos Sociais",
+        title: "A Luta da Nani e os Direitos Sociais",
+        xp: 30,
+        secretCode: "COLETIVO",
+        badge: { icon: "🌺", name: "Coração Solidário", desc: "Compreende a diferença entre favor e Direitos Sociais coletivos." },
+        topicsLearned: [
+          "O que são Direitos Sociais garantidos pela Constituição (Educação, Saúde/SUS, Moradia, Cultura)",
+          "Diferença entre caridade pontual e políticas públicas permanentes",
+          "Solidariedade coletiva vs. individualismo"
+        ],
+        story: {
+          reference: "🎬 Referência Cultural: Lilo & Stitch (A rotina de trabalho da irmã mais velha Nani e o assistente social Cobra Bubbles).",
+          narrative: `Quando assistimos <em>Lilo & Stitch</em> na infância, rimos das bagunças do Stitch. Mas, aos 13 anos, conseguimos perceber o drama real da <strong>Nani</strong>: depois de perder os pais, ela tenta trabalhar, cuidar da irmãzinha Lilo e pagar as contas num Havaí onde tudo é caro por causa do turismo de luxo, correndo o risco de o serviço social separar a família.<br><br>A famosa frase do filme — <em>"Ohana quer dizer família, e família quer dizer nunca abandonar ninguém"</em> — na vida em sociedade tem um nome muito forte: <strong>Solidariedade Coletiva e Direitos Sociais</strong>!`,
+          conceptExplanation: `Muitas pessoas acham que ter saúde pública (como o nosso <strong>SUS</strong>), escola pública gratuita, bibliotecas, transporte e proteção às famílias é um "favor" dos governantes. <strong>Não é favor!</strong> São <strong>Direitos Sociais</strong> pagos com o trabalho e os impostos de todo o povo para garantir que nenhuma família fique desamparada!`,
+          storyQuiz: {
+            question: "Qual dificuldade real enfrentada pela personagem Nani em Lilo & Stitch mostra como fatores econômicos afetam a vida das famílias?",
+            options: [
+              { text: "A luta para conseguir emprego digno e sustentar a casa sozinha enquanto cuida de uma criança pequena.", isCorrect: true },
+              { text: "O excesso de riqueza e mansões que ela possuía na ilha.", isCorrect: false },
+              { text: "A falta de afeto pela irmã Lilo.", isCorrect: false }
+            ]
+          }
+        },
+        questionBank: [
+          {
+            question: "Desafio Principal: Qual é a diferença fundamental entre ajudar uma família apenas com uma doação eventual e garantir Direitos Sociais através de serviços públicos (como SUS, escolas públicas, creches e auxílio social)?",
+            options: [
+              { text: "A doação individual é um gesto solidário importante, mas os Direitos Sociais garantem proteção permanente e obrigatória por lei para todas as famílias.", isCorrect: true },
+              { text: "Os serviços públicos de saúde e educação existem apenas para quem não paga impostos.", isCorrect: false },
+              { text: "Uma sociedade justa não precisa de hospitais ou escolas públicas, pois cada indivíduo deve resolver tudo sozinho.", isCorrect: false }
+            ],
+            errorExplanation: "A solidariedade individual é linda, mas uma sociedade inteira só fica protegida de verdade quando existem Políticas Públicas e Direitos Sociais garantidos por lei para todos!"
+          },
+          {
+            question: "Nova Tentativa: Quando alguém defende o fortalecimento da escola pública, das universidades públicas e do SUS (Sistema Único de Saúde), essa pessoa está defendendo:",
+            options: [
+              { text: "Direitos Sociais coletivos que pertencem a toda a população brasileira e reduzem as desigualdades.", isCorrect: true },
+              { text: "Privilégios exclusivos para turistas estrangeiros.", isCorrect: false },
+              { text: "O fim do direito à saúde para quem trabalha em empresas privadas.", isCorrect: false }
+            ],
+            errorExplanation: "O SUS e a educação pública são patrimônios do povo brasileiro que garantem direitos fundamentais a todos!"
+          }
+        ],
+        reflectionPrompt: "Se você pudesse criar um projeto público gratuito no seu bairro para apoiar as famílias e os jovens (na saúde, cultura, esporte ou educação), o que você criaria?"
+      },
+
+      {
+        id: "m12",
+        order: 12,
+        theme: "futuro_sociedade",
+        tag: "🧭 Bússola & Consciência • História Familiar",
+        title: "Pontos de Partida e Orgulho da Origem",
+        xp: 30,
+        secretCode: "POTENCIAL13",
+        badge: { icon: "🌟", name: "Orgulho & Autonomia", desc: "Honra a história da família enquanto constrói seus próprios sonhos." },
+        topicsLearned: [
+          "Desigualdade de ponto de partida na história da educação brasileira",
+          "Valorização da trajetória dos pais e avós",
+          "Autonomia e protagonismo para construir o próprio futuro sem culpa"
+        ],
+        story: {
+          reference: "🎬 Referência Cultural: A relação de Miles Morales com seus pais (Rio Morales e Jefferson Davis) em Aranhaverso.",
+          narrative: `Imagine uma corrida de 100 metros rasos. O Corredor A larga na linha oficial, descansado e com um mapa detalhado da pista. O Corredor B larga 50 metros atrás porque precisou trabalhar desde muito cedo e ninguém nunca entregou a ele o mapa das melhores escolas.<br><br>No Brasil, muitos dos nossos pais e avós pararam os estudos no Ensino Fundamental ou não sabiam o que era uma escola técnica federal — <strong>nunca por falta de inteligência ou de incentivo</strong>, mas porque precisaram trabalhar cedo e a informação não chegava a todas as famílias trabalhadoras.`,
+          conceptExplanation: `Compreender isso muda a nossa vida por dois motivos:<br>1. <strong>Orgulho Total:</strong> Valorizamos imensamente o esforço dos nossos pais, que nos incentivam mesmo sem terem tido todas as oportunidades no passado.<br>2. <strong>Liberdade e Potencial:</strong> Hoje você tem o mapa na mão aos 13 anos! Isso não é um peso nas suas costas, mas uma asa para você voar alto e fazer suas próprias escolhas!`,
+          storyQuiz: {
+            question: "Na metáfora da corrida que acabamos de ler, o que representa o fato de muitas famílias trabalhadoras no passado não conhecerem caminhos como as escolas técnicas?",
+            options: [
+              { text: "Representa a desigualdade histórica de acesso à informação e a necessidade de trabalhar cedo, e nunca falta de capacidade.", isCorrect: true },
+              { text: "Representa que antigamente não existiam pessoas inteligentes no país.", isCorrect: false },
+              { text: "Representa que o esforço da família não tem importância na nossa vida.", isCorrect: false }
+            ]
+          }
+        },
+        questionBank: [
+          {
+            question: "Desafio Principal: Ao olhar para a história educacional da nossa família e para as oportunidades que você está conhecendo hoje no 6º ano, qual atitude demonstra maturidade e consciência?",
+            options: [
+              { text: "Honrar o incentivo e o trabalho dos pais com orgulho, aproveitando o acesso à informação hoje para construir seus próprios sonhos com autonomia.", isCorrect: true },
+              { text: "Sentir vergonha da origem humilde ou achar que escolas públicas de excelência não foram feitas para filhos de trabalhadores.", isCorrect: false },
+              { text: "Achar que quem teve menos estudo formal no passado tem menos sabedoria de vida ou menos valor humano.", isCorrect: false }
+            ],
+            errorExplanation: "Escolas técnicas, federais e universidades públicas são mantidas pelo trabalho de toda a população e pertencem a você! Ter consciência é unir o orgulho das nossas raízes com a coragem de ocupar todos os espaços."
+          },
+          {
+            question: "Nova Tentativa: Ter um mentor na família apresentando caminhos de estudo aos 13 anos serve principalmente para:",
+            options: [
+              { text: "Garantir que você conheça as portas que existem no mundo e tenha apoio para fazer suas próprias escolhas com confiança.", isCorrect: true },
+              { text: "Obrigá-la a escolher exatamente a mesma profissão das outras pessoas da família.", isCorrect: false },
+              { text: "Transformar o seu tempo livre em uma cobrança escolar sem espaço para diversão.", isCorrect: false }
+            ],
+            errorExplanation: "Mentoria de verdade é abrir horizontes para que você seja a protagonista da sua própria história!"
+          }
+        ],
+        reflectionPrompt: "Qual é um sonho, curiosidade ou projeto que você sente vontade de realizar nos próximos anos e que deixaria você muito orgulhosa de si mesma?"
+      },
+
+      // ---------------- FASE 4: INTERDISCIPLINARIDADE, INTERSECCIONALIDADE & CARÁTER ----------------
+      {
+        id: "m13",
+        order: 13,
+        theme: "stitch",
+        tag: "🚀 Interdisciplinar • Ciência, Matemática & Mulheres Negras",
+        title: "As Cientistas Negras que Calculam a História",
+        xp: 40,
+        secretCode: "ESTRELAS13",
+        badge: { icon: "🚀", name: "Mente Estelar", desc: "Une Matemática, Ciência e a representatividade de mulheres negras." },
+        topicsLearned: [
+          "Interseccionalidade na Ciência: combate ao apagamento histórico de mulheres negras",
+          "História de Katherine Johnson (NASA) e Dra. Jaqueline Goes de Jesus (Biomedicina no Brasil)",
+          "Cálculo matemático de velocidade, distância e conversão de minutos em segundos"
+        ],
+        story: {
+          reference: "🎬 Referência Cultural: Filme Estrelas Além do Tempo (Hidden Figures, 2016), Erica Sinclair e Dra. Jaqueline Goes de Jesus.",
+          narrative: `Durante muito tempo, quando os filmes ou livros mostravam um cientista, aparecia quase sempre um homem branco de jaleco. Mas a história real da Ciência tem o brilho decisivo de <strong>mulheres negras</strong> que venceram o racismo e o machismo!<br><br>Nos anos 1960, a matemática negra <strong>Katherine Johnson</strong> trabalhou na equipe da NASA calculando trajetórias espaciais fundamentais — incluindo a verificação orbital do voo de John Glenn e cálculos para a missão Apollo 11 que levou a humanidade à Lua! E aqui no Brasil, em 2020, a biomédica negra baiana <strong>Dra. Jaqueline Goes de Jesus</strong> coordenou, junto a uma equipe preparada em instituições públicas de pesquisa, o sequenciamento genético do vírus SARS-CoV-2 em apenas 48 horas após o primeiro caso no país!`,
+          conceptExplanation: `<strong>Unindo Ciência e Matemática:</strong><br>Para manter uma nave ou satélite em órbita no espaço, os cientistas calculam a distância percorrida multiplicando a <strong>velocidade por segundo</strong> pelo <strong>tempo total</strong> (lembrando sempre que <strong>1 minuto = 60 segundos</strong>!).`,
+          storyQuiz: {
+            question: "O que as trajetórias reais de Katherine Johnson (na NASA) e da Dra. Jaqueline Goes de Jesus (na ciência brasileira) comprovam?",
+            options: [
+              { text: "Que o preparo científico, o trabalho em equipe e a genialidade de mulheres negras são fundamentais para os maiores avanços da humanidade.", isCorrect: true },
+              { text: "Que descobertas espaciais e biomédicas acontecem por acaso, sem necessidade de estudo matemático ou trabalho coletivo.", isCorrect: false },
+              { text: "Que mulheres negras só passaram a estudar matemática e biologia nos últimos dois anos.", isCorrect: false }
+            ]
+          }
+        },
+        questionBank: [
+          {
+            question: "Desafio Principal (Matemática + Astronomia): Uma sonda espacial viaja a uma velocidade constante de 12 quilômetros por segundo (12 km/s). Quantos quilômetros ela percorre em 1 minuto inteiro (60 segundos)?",
+            options: [
+              { text: "Ela percorre 720 quilômetros (pois 12 km × 60 segundos = 720 km).", isCorrect: true },
+              { text: "Ela percorre 72 quilômetros (pois somamos 12 + 60 = 72).", isCorrect: false },
+              { text: "Ela percorre 600 quilômetros (pois 10 × 60 = 600).", isCorrect: false }
+            ],
+            errorExplanation: "Vamos montar o cálculo igual à Katherine Johnson: se a sonda anda 12 km em CADA segundo, ao longo de 60 segundos precisamos multiplicar: 12 × 60. Faça por partes: 10 × 60 = 600, e 2 × 60 = 120. Somando 600 + 120 = 720 km!"
+          },
+          {
+            question: "Nova Tentativa: Um satélite de observação da Terra viaja a 8 quilômetros por segundo (8 km/s). Quantos quilômetros ele percorre em 1 minuto (60 segundos)?",
+            options: [
+              { text: "Ele percorre 480 quilômetros (pois 8 km × 60 segundos = 480 km).", isCorrect: true },
+              { text: "Ele percorre 68 quilômetros (pois somamos 8 + 60).", isCorrect: false },
+              { text: "Ele percorre 80 quilômetros.", isCorrect: false }
+            ],
+            errorExplanation: "Lembre-se: 1 minuto tem 60 segundos! Se o satélite percorre 8 km a cada segundo, multiplicamos 8 × 60. Como 8 × 6 é 48, acrescentando o zero temos 480 quilômetros!"
+          }
+        ],
+        reflectionPrompt: "Por que você acha importante que meninas de 13 anos conheçam a história de cientistas reais como Katherine Johnson e a Dra. Jaqueline Goes?"
+      },
+
+      {
+        id: "m14",
+        order: 14,
+        theme: "futuro_sociedade",
+        tag: "🌳 Interdisciplinar • Ecologia, Matemática & Justiça Climática",
+        title: "Ilhas de Calor e a Matemática dos Bairros",
+        xp: 40,
+        secretCode: "CLIMAJUSTO",
+        badge: { icon: "🌳", name: "Analista Socioambiental", desc: "Cruza dados matemáticos e ciências para defender a justiça climática." },
+        topicsLearned: [
+          "Fenômeno físico e biológico das Ilhas de Calor Urbanas (asfalto vs. evapotranspiração das árvores)",
+          "Cálculo matemático de diferença em Pontos Percentuais",
+          "Conceito de Justiça Climática e desigualdade socioambiental nos bairros"
+        ],
+        story: {
+          reference: "🎬 Referência Cultural: O clima tropical do Havaí em Lilo & Stitch e a geografia urbana do Rio de Janeiro.",
+          narrative: `No verão do Rio de Janeiro, você já reparou que caminhar numa rua arborizada traz um alívio imediato, enquanto caminhar num lugar só de concreto e asfalto parece um forno? Na Ciência do 6º ano, estudamos como as árvores produzem sombra e liberam vapor d'água pelas folhas (transpiração vegetal), refrescando o ar, enquanto o asfalto escuro absorve o calor solar e cria <strong>Ilhas de Calor</strong>.<br><br>Mas quando cruzamos <strong>Ciências com Matemática e Sociedade</strong>, descobrimos algo sério: a falta de árvores, praças e saneamento atinge muito mais os bairros periféricos (onde vive a maior parte da população trabalhadora e negra). Debater isso é lutar por <strong>Justiça Climática</strong>!`,
+          conceptExplanation: `<strong>Como analisar dados matemáticos de bairros:</strong><br>Imagine um estudo comparando dois bairros:<br>• <strong>Bairro A:</strong> 35% da área tem cobertura de árvores (Temperatura às 15h: 29 °C).<br>• <strong>Bairro B:</strong> Apenas 5% da área tem árvores (Temperatura às 15h: 34 °C).<br>Na Matemática, a diferença direta entre 35% e 5% é de <strong>30 pontos percentuais</strong> (35 - 5 = 30), e a diferença térmica é de <strong>5 °C</strong>!`,
+          storyQuiz: {
+            question: "Do ponto de vista das Ciências da Natureza, como as árvores ajudam a diminuir o calor em um bairro urbano?",
+            options: [
+              { text: "Elas bloqueiam a radiação direta do Sol no asfalto com sua sombra e liberam vapor d'água que refresca o ar.", isCorrect: true },
+              { text: "Elas desligam o calor do Sol no espaço sideral.", isCorrect: false },
+              { text: "Elas funcionam exatamente igual ao concreto e ao asfalto escuro.", isCorrect: false }
+            ]
+          }
+        },
+        questionBank: [
+          {
+            question: "Desafio Principal: Em uma medição simulada, o 'Bairro Parque' possui 40% de cobertura vegetal e registra 28 °C, enquanto o 'Bairro Asfalto' possui 10% de cobertura vegetal e registra 34 °C. Qual é a diferença em pontos percentuais de vegetação e a diferença de temperatura entre eles?",
+            options: [
+              { text: "Há uma diferença de 30 pontos percentuais de cobertura vegetal (40% - 10%) e 6 °C de diferença na temperatura (34 °C - 28 °C).", isCorrect: true },
+              { text: "Há uma diferença de 50 pontos percentuais e 10 °C de temperatura.", isCorrect: false },
+              { text: "A diferença é de apenas 4 °C, e a quantidade de árvores e asfalto não tem relação com o calor.", isCorrect: false }
+            ],
+            errorExplanation: "Para comparar as duas medições, basta fazer duas subtrações simples: na cobertura vegetal, 40% menos 10% = 30 pontos percentuais de diferença. Na temperatura, 34 °C menos 28 °C = 6 °C de diferença!"
+          },
+          {
+            question: "Nova Tentativa: Se a prefeitura plantar árvores e criar parques em um bairro periférico para que a cobertura vegetal dele suba de 8% para 28%, de quantos pontos percentuais foi esse aumento e qual o impacto esperado?",
+            options: [
+              { text: "Foi um aumento de 20 pontos percentuais (de 8% para 28%), ajudando a reduzir a ilha de calor e melhorar o bem-estar dos moradores.", isCorrect: true },
+              { text: "Foi um aumento de 36 pontos percentuais, deixando o bairro mais quente.", isCorrect: false },
+              { text: "Foi um aumento de 8 pontos percentuais.", isCorrect: false }
+            ],
+            errorExplanation: "Subtraindo o valor final do valor inicial: 28% - 8% = 20 pontos percentuais de aumento na área verde, o que promove Justiça Climática e reduz a ilha de calor!"
+          }
+        ],
+        reflectionPrompt: "Pensando nas ruas por onde você passa no seu bairro ou perto da sua escola: onde você acha que mais faltam árvores, sombra e áreas verdes?"
+      },
+
+      {
+        id: "m15",
+        order: 15,
+        theme: "hawkins",
+        tag: "🗣️ Interdisciplinar • Português, Cultura & Identidade",
+        title: "Nossa Voz Tem História: Variação Linguística",
+        xp: 40,
+        secretCode: "VOZES13",
+        badge: { icon: "🗣️", name: "Guardiã das Vozes", desc: "Domina a adequação linguística e combate o preconceito linguístico." },
+        topicsLearned: [
+          "Variação Linguística (geográfica, histórica, social e situacional)",
+          "Importância da Norma-Padrão como direito e ferramenta para contextos formais",
+          "Combate ao Preconceito Linguístico e valorização das raízes africanas e indígenas no português"
+        ],
+        story: {
+          reference: "🎬 Referência Cultural: Miles Morales falando espanhol, gírias do Brooklyn e inglês acadêmico em Aranhaverso.",
+          narrative: `Em <em>Homem-Aranha no Aranhaverso</em>, o Miles Morales conversa em espanhol com a mãe (Rio Morales), usa gírias criativas do Brooklyn com os amigos e escreve textos formais nas aulas da escola. Isso mostra que uma pessoa inteligente sabe transitar por diferentes formas de se expressar!<br><br>No 6º ano em Português, estudamos a <strong>Variação Linguística</strong>. O português falado no Brasil tem sotaques, expressões regionais e palavras herdadas dos povos <strong>indígenas e africanos</strong> (como <em>pipoca, abacaxi, cafuné, caçula, moleque, dengo</em>). Aprender a <strong>norma-padrão</strong> na escola é um direito seu para brilhar em redações e provas, mas humilhar alguém pelo sotaque ou por falar de modo popular é <strong>Preconceito Linguístico</strong>!`,
+          conceptExplanation: `<strong>O Segredo da Adequação Linguística:</strong><br>A língua é como um guarda-roupa: você não vai à praia de terno nem faz uma prova oficial usando só abreviações da internet. Saber Português com excelência é saber <strong>adequar a linguagem a cada situação</strong>, respeitando todas as vozes!`,
+          storyQuiz: {
+            question: "Palavras que usamos todos os dias no Brasil, como 'cafuné', 'caçula', 'pipoca' e 'abacaxi', mostram que a nossa Língua Portuguesa:",
+            options: [
+              { text: "Foi enriquecida historicamente pelas línguas e culturas dos povos africanos e indígenas.", isCorrect: true },
+              { text: "Permaneceu 100% idêntica ao português falado em Portugal há 500 anos.", isCorrect: false },
+              { text: "Não possui nenhuma variação regional ou cultural.", isCorrect: false }
+            ]
+          }
+        },
+        questionBank: [
+          {
+            question: "Desafio Principal: Qual afirmação explica corretamente a relação entre aprender a Norma-Padrão na escola e respeitar as variedades populares e regionais da língua?",
+            options: [
+              { text: "Dominar a norma-padrão é fundamental para situações formais e redações, mas as variedades populares e regionais são legítimas e jamais devem sofrer preconceito.", isCorrect: true },
+              { text: "Quem fala com sotaque regional ou usa expressões informais entre amigos não sabe se comunicar em português.", isCorrect: false },
+              { text: "As escolas não deveriam ensinar a escrita formal (norma-padrão) para os alunos da rede pública.", isCorrect: false }
+            ],
+            errorExplanation: "Pense nos dois direitos juntos: (1) Todo estudante tem o direito de aprender a Norma-Padrão na escola para escrever redações e fazer concursos; (2) Toda variedade popular ou regional merece respeito e nunca deve ser alvo de deboche."
+          },
+          {
+            question: "Nova Tentativa: Se você precisa escrever uma carta oficial para a direção de uma escola técnica pedindo informações sobre um curso, e depois vai mandar uma mensagem para sua melhor amiga contando a novidade, como você aplica a 'adequação linguística'?",
+            options: [
+              { text: "Usa o registro formal (norma-padrão) na carta para a direção e o registro informal e descontraído na mensagem para a amiga.", isCorrect: true },
+              { text: "Usa gírias e figurinhas na carta oficial para a direção e linguagem jurídica difícil com a melhor amiga.", isCorrect: false },
+              { text: "Deixa de enviar a carta porque só existe um único jeito de escrever para qualquer pessoa.", isCorrect: false }
+            ],
+            errorExplanation: "Adequar a linguagem é escolher o registro certo para cada interlocutor e situação: formal nos documentos e exames, e espontâneo/informal entre amigos e familiares!"
+          }
+        ],
+        reflectionPrompt: "Escreva abaixo uma mesma frase de dois jeitos diferentes: (1) como você falaria com uma amiga no recreio ou WhatsApp; e (2) como você escreveria num texto formal da escola:"
+      },
+
+      {
+        id: "m16",
+        order: 16,
+        theme: "futuro_sociedade",
+        tag: "⚖️ Interdisciplinar • Caráter, Integridade & Cidadania",
+        title: "Com Grandes Poderes: Caráter e Proteção",
+        xp: 40,
+        secretCode: "CARATER13",
+        badge: { icon: "⚖️", name: "Bússola Íntegra", desc: "Une conhecimento, empatia, integridade e busca por redes seguras de apoio." },
+        topicsLearned: [
+          "Conceito de Integridade e Responsabilidade Ética no cotidiano",
+          "Como interromper a corrente do cyberbullying e do preconceito",
+          "A importância de acolher quem precisa e acionar adultos de confiança com segurança"
+        ],
+        story: {
+          reference: "🎬 Referência Cultural: O lema do Homem-Aranha ('Com grandes poderes vêm grandes responsabilidades') e a amizade em Stranger Things e Lilo & Stitch.",
+          narrative: `Chegamos ao 16º nível da nossa trilha! Ao longo desta jornada, você fortaleceu Português, Matemática, Ciências, Visão de Futuro e Consciência Social. Mas no universo do <em>Homem-Aranha</em>, aprendemos que nenhum superpoder faz sentido sem <strong>Caráter, Integridade e Empatia</strong>.<br><br>Na escola e nas redes sociais, muitas vezes vemos grupos praticando <em>bullying</em> ou preconceito contra um colega por aparência, raça, gênero ou condição financeira. Ter caráter aos 13 anos é saber que você nunca deve participar da covardia — e que agir com justiça significa acolher quem foi ferido e contar com a proteção dos adultos de confiança!`,
+          conceptExplanation: `<strong>Os 3 Pilares da Pessoa Íntegra e Segura:</strong><br>1. <strong>Quebrar a Corrente:</strong> Nunca curtir, rir ou encaminhar mensagens que humilhem alguém.<br>2. <strong>Empatia Ativa:</strong> Mostrar para quem sofreu a injustiça que ela não está sozinha.<br>3. <strong>Rede de Proteção:</strong> Você não precisa entrar em brigas nem enfrentar agressões sozinha! Acionar seus familiares, professores ou a direção da escola é a atitude mais inteligente e eficaz.`,
+          storyQuiz: {
+            question: "Por que recusar-se a encaminhar ou rir de uma mensagem ofensiva em um grupo já é um passo poderoso contra o cyberbullying?",
+            options: [
+              { text: "Porque interrompe a multiplicação do alcance da ofensa e tira a plateia que os agressores procuram.", isCorrect: true },
+              { text: "Porque faz a mensagem desaparecer magicamente do celular de quem criou.", isCorrect: false },
+              { text: "Porque na internet ninguém se importa com comentários ou figurinhas.", isCorrect: false }
+            ]
+          }
+        },
+        questionBank: [
+          {
+            question: "Desafio Principal: Se colegas criarem uma montagem no celular para humilhar uma aluna nova da turma, qual atitude combina caráter, empatia e cuidado com a sua própria segurança?",
+            options: [
+              { text: "Não compartilhar a montagem, oferecer apoio e acolhimento à aluna nova e comunicar o caso a um adulto de confiança na família ou na coordenação da escola.", isCorrect: true },
+              { text: "Partir para uma briga física sozinha na saída da escola contra todo o grupo para resolver à força.", isCorrect: false },
+              { text: "Encaminhar a imagem dando risada apenas para duas amigas próximas para não perder a popularidade.", isCorrect: false }
+            ],
+            errorExplanation: "Lembre-se: ter caráter e coragem moral não é usar violência nem se colocar em perigo sozinha, e muito menos repassar a humilhação. A escolha íntegra e segura une três passos: não repassar, acolher a colega e envolver os adultos responsáveis!"
+          },
+          {
+            question: "Nova Tentativa: Olhando para tudo o que estudamos nos 16 níveis do Multiverso 13, para que servem o conhecimento científico, a leitura crítica e a consciência social na nossa vida?",
+            options: [
+              { text: "Para abrir portas para o nosso futuro, compreender o mundo sem cair em manipulações e agir com justiça, integridade e solidariedade.", isCorrect: true },
+              { text: "Apenas para decorar fórmulas para o dia da prova e se achar melhor do que as outras pessoas.", isCorrect: false },
+              { text: "Para substituir completamente a convivência com a família e os amigos.", isCorrect: false }
+            ],
+            errorExplanation: "Conhecimento sem caráter vira arrogância; conhecimento com caráter, empatia e consciência transforma a nossa vida e o mundo ao nosso redor!"
+          }
+        ],
+        reflectionPrompt: "Parabéns por chegar ao Nível 16! Escreva abaixo: qual foi a coisa mais legal que você aprendeu em toda a plataforma e qual próximo Universo de estudo você gostaria que seu primo criasse para você?"
+      }
+    ];
+
+    // =========================================================================
+    // ESTADO DA SESSÃO ATUAL (MULTI-PERFIL + NOVAS PROPRIEDADES V5.0)
+    // =========================================================================
+    let currentUserKey = null;
+    let userState = null;
+
+    let selectedUniverseId = "all";
+    let activeLevelId = "m1";
+    let activeQuestionIndex = 0;
+    let shuffledMainOptions = [];
+    let showingErrorRemediation = false;
+    let lastErrorExplanation = "";
+
+    // Controles de Acessibilidade e Foco
+    let currentFontScale = 0; // -1, 0, 1, 2
+    let isNarrating = false;
+    let isFocusRunning = false;
+    const GOAL_SECONDS = 600; // 10 minutos
+
+    function getLocalTodayKey() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    }
+
+    function showToast(msg) {
+      const box = document.getElementById("toastBox");
+      const text = document.getElementById("toastText");
+      text.innerText = msg;
+      box.classList.remove("hidden");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => box.classList.add("hidden"), 4400);
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    // =========================================================================
+    // 1. SISTEMA DE LOGIN + CARTA DE BOAS-VINDAS DE 13 ANOS
+    // =========================================================================
+    function quickLogin(name, pin) {
+      document.getElementById("loginName").value = name;
+      document.getElementById("loginPin").value = pin;
+      handleLogin();
+    }
+
+    function handleLogin() {
+      const rawName = document.getElementById("loginName").value.trim();
+      const rawPin = document.getElementById("loginPin").value.trim();
+
+      if (!rawName || rawPin.length < 3) {
+        showToast("⚠️ Digite seu Nome e um PIN de pelo menos 3 dígitos para acessar seu universo!");
+        return;
+      }
+
+      const cleanId = `${rawName.toLowerCase().replace(/[^a-z0-9]/g, "")}_${rawPin}`;
+      currentUserKey = `multiverso13_v5_profile_${cleanId}`;
+      const todayKey = getLocalTodayKey();
+
+      try {
+        const saved = JSON.parse(localStorage.getItem(currentUserKey));
+        if (saved && typeof saved === "object") {
+          userState = {
+            name: rawName,
+            pin: rawPin,
+            xpTotal: Number(saved.xpTotal) || 0,
+            xpSpent: Number(saved.xpSpent) || 0,
+            storyQuizDone: Array.isArray(saved.storyQuizDone) ? saved.storyQuizDone : [],
+            mainQuizDone: Array.isArray(saved.mainQuizDone) ? saved.mainQuizDone : [],
+            levelsCompleted: Array.isArray(saved.levelsCompleted) ? saved.levelsCompleted : [],
+            mentorVerifiedLevels: Array.isArray(saved.mentorVerifiedLevels) ? saved.mentorVerifiedLevels : [],
+            rewardsClaimed: Array.isArray(saved.rewardsClaimed) ? saved.rewardsClaimed : [],
+            reflections: saved.reflections || {},
+            customChallenges: Array.isArray(saved.customChallenges) ? saved.customChallenges : [],
+            welcomeLetterSeen: Boolean(saved.welcomeLetterSeen),
+            focusDate: saved.focusDate || todayKey,
+            focusSecondsToday: Number(saved.focusSecondsToday) || 0,
+            focusBonusClaimedToday: Boolean(saved.focusBonusClaimedToday)
+          };
+        } else {
+          userState = createFreshUserState(rawName, rawPin, todayKey);
+        }
+      } catch (e) {
+        userState = createFreshUserState(rawName, rawPin, todayKey);
+      }
+
+      if (userState.focusDate !== todayKey) {
+        userState.focusDate = todayKey;
+        userState.focusSecondsToday = 0;
+        userState.focusBonusClaimedToday = false;
+      }
+
+      saveUserState();
+      document.getElementById("screen-login").classList.add("hidden");
+      document.getElementById("app-authenticated").classList.remove("hidden");
+      updateFocusRingUI();
+      showUniverseSelector();
+
+      // Se for o primeiro acesso daquele PIN, abre a Carta de 13 Anos do Primo!
+      if (!userState.welcomeLetterSeen) {
+        openWelcomeLetter();
+      } else {
+        showToast(`✨ Bem-vinda de volta ao Multiverso 13, ${userState.name}!`);
+      }
+    }
+
+    function createFreshUserState(name, pin, todayKey) {
+      return {
+        name,
+        pin,
+        xpTotal: 0,
+        xpSpent: 0,
+        storyQuizDone: [],
+        mainQuizDone: [],
+        levelsCompleted: [],
+        mentorVerifiedLevels: [],
+        rewardsClaimed: [],
+        reflections: {},
+        customChallenges: [],
+        welcomeLetterSeen: false,
+        focusDate: todayKey,
+        focusSecondsToday: 0,
+        focusBonusClaimedToday: false
+      };
+    }
+
+    function openWelcomeLetter() {
+      const modal = document.getElementById("letterModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      if (typeof confetti === "function") {
+        confetti({ particleCount: 70, spread: 70, origin: { y: 0.4 } });
+      }
+    }
+
+    function closeWelcomeLetter() {
+      const modal = document.getElementById("letterModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      if (userState && !userState.welcomeLetterSeen) {
+        userState.welcomeLetterSeen = true;
+        saveUserState();
+      }
+    }
+
+    function logoutUser() {
+      stopStoryNarration();
+      isFocusRunning = false;
+      saveUserState();
+      currentUserKey = null;
+      userState = null;
+      document.getElementById("app-authenticated").classList.add("hidden");
+      document.getElementById("screen-login").classList.remove("hidden");
+    }
+
+    function saveUserState() {
+      if (!currentUserKey || !userState) return;
+      try {
+        localStorage.setItem(currentUserKey, JSON.stringify(userState));
+      } catch (e) {
+        console.warn("Erro ao salvar perfil:", e);
+      }
+      updateTopbarHUD();
+    }
+
+    function getBalance() {
+      if (!userState) return 0;
+      return Math.max(0, (userState.xpTotal || 0) - (userState.xpSpent || 0));
+    }
+
+    function updateTopbarHUD() {
+      if (!userState) return;
+      const xp = userState.xpTotal || 0;
+      const level = Math.floor(xp / 80) + 1;
+      document.getElementById("userNameDisplay").innerText = `${userState.name} (PIN: ${userState.pin})`;
+      document.getElementById("userXpDisplay").innerText = xp;
+      document.getElementById("userLevelDisplay").innerText = level;
+      document.getElementById("badgeCountChip").innerText = `${userState.levelsCompleted.length}/16`;
+    }
+
+    // =========================================================================
+    // 2. ANEL DE FOCO DIÁRIO (10 MINUTOS = +10 XP)
+    // =========================================================================
+    function toggleFocusTimer() {
+      if (!userState) return;
+      if (userState.focusSecondsToday >= GOAL_SECONDS) {
+        showToast("✨ Você já completou sua meta de 10 minutos de foco hoje (+10 XP garantidos)!");
+        return;
+      }
+      isFocusRunning = !isFocusRunning;
+      updateFocusRingUI();
+      showToast(isFocusRunning ? "▶ Sessão de foco de 10 minutos iniciada! Boa imersão!" : "⏸ Relógio de foco pausado.");
+    }
+
+    setInterval(() => {
+      if (isFocusRunning && userState && document.visibilityState === "visible") {
+        userState.focusSecondsToday = (userState.focusSecondsToday || 0) + 1;
+        if (userState.focusSecondsToday >= GOAL_SECONDS && !userState.focusBonusClaimedToday) {
+          userState.focusBonusClaimedToday = true;
+          isFocusRunning = false;
+          userState.xpTotal += 10;
+          if (typeof confetti === "function") {
+            confetti({ particleCount: 80, spread: 80, origin: { y: 0.3 } });
+          }
+          showToast("🎉 Meta diária de 10 minutos de imersão batida! Você ganhou +10 XP!");
+        }
+        saveUserState();
+        updateFocusRingUI();
+      }
+    }, 1000);
+
+    function updateFocusRingUI() {
+      if (!userState) return;
+      const sec = userState.focusSecondsToday || 0;
+      const mins = Math.floor(sec / 60);
+      const remSecs = (sec % 60).toString().padStart(2, "0");
+      const timerText = document.getElementById("focusTimerText");
+      const ring = document.getElementById("focusRing");
+
+      if (sec >= GOAL_SECONDS) {
+        timerText.innerHTML = `<span class="text-emerald-400">✓ 10m OK (+10 XP)</span>`;
+      } else {
+        const icon = isFocusRunning ? "⏸" : "▶";
+        timerText.innerText = `${icon} ${mins}:${remSecs}/10m`;
+      }
+
+      const progress = Math.min(sec / GOAL_SECONDS, 1);
+      ring.style.strokeDashoffset = 38 - (38 * progress);
+    }
+
+    // =========================================================================
+    // 3. ACESSIBILIDADE LEITORA: NARRADOR DE VOZ, TAMANHO DE FONTE E GLOSSÁRIO
+    // =========================================================================
+    function toggleStoryNarration() {
+      if (!("speechSynthesis" in window)) {
+        showToast("⚠️ Seu navegador não suporta leitura em voz alta nativa.");
+        return;
+      }
+
+      if (window.speechSynthesis.speaking) {
+        stopStoryNarration();
+        showToast("⏹️ Leitura em voz alta parada.");
+        return;
+      }
+
+      const lvl = NIVEIS.find(n => n.id === activeLevelId);
+      if (!lvl) return;
+
+      // Remove tags HTML para ler apenas o texto limpo
+      const cleanText = `${lvl.title}. ${lvl.story.narrative.replace(/<[^>]*>?/gm, " ")}. ${lvl.story.conceptExplanation.replace(/<[^>]*>?/gm, " ")}`;
+      const utterance = new SpeechSynthesisUtterance(cleanText);
+      utterance.lang = "pt-BR";
+      utterance.rate = 1.0;
+
+      utterance.onend = () => {
+        isNarrating = false;
+        const btn = document.getElementById("narratorBtn");
+        if (btn) btn.innerHTML = "🔊 Ouvir História";
+      };
+
+      isNarrating = true;
+      window.speechSynthesis.speak(utterance);
+      const btn = document.getElementById("narratorBtn");
+      if (btn) btn.innerHTML = "⏹️ Parar Áudio";
+      showToast("🔊 Narrando a história! Acompanhe o texto com os olhos.");
+    }
+
+    function stopStoryNarration() {
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+      isNarrating = false;
+    }
+
+    function adjustStoryFontSize(delta) {
+      currentFontScale = Math.max(-1, Math.min(2, currentFontScale + delta));
+      renderMainStage();
+    }
+
+    function getFontScaleClass() {
+      if (currentFontScale === -1) return "text-xs sm:text-sm";
+      if (currentFontScale === 1) return "text-base sm:text-lg";
+      if (currentFontScale === 2) return "text-lg sm:text-xl";
+      return "text-sm sm:text-base";
+    }
+
+    function showGlossaryDefinition(term, def) {
+      const box = document.getElementById("glossaryDisplayBox");
+      if (!box) return;
+      box.classList.remove("hidden");
+      box.innerHTML = `<strong class="text-cyan-300">📖 ${term}:</strong> <span class="text-slate-100">${def}</span>`;
+    }
+
+    // =========================================================================
+    // 4. NAVEGAÇÃO ENTRE UNIVERSOS E ABAS
+    // =========================================================================
+    function showUniverseSelector() {
+      stopStoryNarration();
+      document.getElementById("view-universes").classList.remove("hidden");
+      ["trilhas", "recompensas", "historico", "criador"].forEach(v => {
+        document.getElementById(`view-${v}`).classList.add("hidden");
+      });
+      renderUniverseCards();
+    }
+
+    function renderUniverseCards() {
+      const grid = document.getElementById("universesGrid");
+      grid.innerHTML = "";
+
+      UNIVERSOS.forEach(u => {
+        const levelsInUniverse = u.id === "all" ? NIVEIS : NIVEIS.filter(n => n.theme === u.id);
+        const doneCount = levelsInUniverse.filter(n => userState.levelsCompleted.includes(n.id)).length;
+
+        const card = document.createElement("div");
+        card.className = `glass-panel rounded-3xl p-6 border ${u.border} flex flex-col justify-between cursor-pointer transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl ${u.id === 'all' ? 'sm:col-span-2 bg-gradient-to-r from-fuchsia-950/40 via-slate-900/80 to-cyan-950/40' : ''}`;
+        card.onclick = () => enterUniverse(u.id);
+
+        card.innerHTML = `
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-4xl">${u.icon}</span>
+              <span class="px-3 py-1 rounded-full text-xs font-bold bg-white/10 text-white">
+                ${doneCount} de ${levelsInUniverse.length} Níveis Concluídos
+              </span>
+            </div>
+            <h3 class="font-display font-bold text-xl text-white mb-2">${u.name}</h3>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-5">${u.desc}</p>
+          </div>
+          <div class="flex items-center justify-between pt-3 border-t border-white/10">
+            <span class="text-xs font-semibold text-cyan-300">Clique para abrir a trilha vertical</span>
+            <span class="px-4 py-2 rounded-xl text-xs font-bold bg-gradient-to-r ${u.accent} text-white shadow">
+              Entrar no Universo →
+            </span>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function enterUniverse(universeId) {
+      selectedUniverseId = universeId;
+      const uObj = UNIVERSOS.find(u => u.id === universeId) || UNIVERSOS[0];
+      document.getElementById("currentUniverseIcon").innerText = uObj.icon;
+      document.getElementById("currentUniverseName").innerText = `${uObj.shortName} ▾`;
+      document.getElementById("sidebarUniverseTitle").innerText = uObj.shortName;
+
+      const filteredLevels = getFilteredLevels();
+      const nextOpen = filteredLevels.find((lvl, idx) => isLevelUnlocked(lvl, idx, filteredLevels) && !userState.levelsCompleted.includes(lvl.id));
+      activeLevelId = nextOpen ? nextOpen.id : filteredLevels[0].id;
+
+      prepareLevelStage(activeLevelId);
+      switchMainTab("trilhas");
+    }
+
+    function switchMainTab(tabName) {
+      stopStoryNarration();
+      document.getElementById("view-universes").classList.add("hidden");
+      const tabs = ["trilhas", "recompensas", "historico", "criador"];
+      tabs.forEach(t => {
+        const viewEl = document.getElementById(`view-${t}`);
+        const btnEl = document.getElementById(`tabBtn-${t}`);
+        if (t === tabName) {
+          viewEl.classList.remove("hidden");
+          btnEl.className = "px-2.5 sm:px-3 py-1.5 rounded-lg font-display font-bold text-xs transition bg-gradient-to-r from-fuchsia-600 to-purple-600 text-white shadow";
+        } else {
+          viewEl.classList.add("hidden");
+          btnEl.className = "px-2.5 sm:px-3 py-1.5 rounded-lg font-display font-bold text-xs transition text-slate-300 hover:text-white";
+        }
+      });
+
+      if (tabName === "trilhas") {
+        renderSidebarLevels();
+        renderMainStage();
+      } else if (tabName === "recompensas") {
+        renderUnifiedRewardsView();
+      } else if (tabName === "historico") {
+        renderLearningHistoryView();
+      } else if (tabName === "criador") {
+        renderCustomChallengesList();
+      }
+    }
+
+    // =========================================================================
+    // 5. MENU VERTICAL LATERAL + "TELA DAS COISAS"
+    // =========================================================================
+    function getFilteredLevels() {
+      if (selectedUniverseId === "all") return NIVEIS;
+      return NIVEIS.filter(n => n.theme === selectedUniverseId);
+    }
+
+    function isLevelUnlocked(levelObj, indexInList, list) {
+      if (indexInList === 0) return true;
+      const prevLevel = list[indexInList - 1];
+      return prevLevel ? userState.levelsCompleted.includes(prevLevel.id) : true;
+    }
+
+    function renderSidebarLevels() {
+      const container = document.getElementById("sidebarLevelsList");
+      container.innerHTML = "";
+      const list = getFilteredLevels();
+
+      list.forEach((lvl, idx) => {
+        const unlocked = isLevelUnlocked(lvl, idx, list);
+        const completed = userState.levelsCompleted.includes(lvl.id);
+        const verified = userState.mentorVerifiedLevels.includes(lvl.id);
+        const isActive = lvl.id === activeLevelId;
+
+        const btn = document.createElement("button");
+        btn.className = `w-full text-left p-3 rounded-2xl border transition-all flex items-center justify-between gap-2 ${
+          isActive
+            ? "bg-gradient-to-r from-fuchsia-600/30 to-cyan-600/20 border-cyan-400 text-white shadow-lg"
+            : unlocked
+              ? "glass-sub hover:bg-white/10 border-white/10 text-slate-200"
+              : "bg-slate-950/40 border-white/5 text-slate-500 opacity-60 cursor-not-allowed"
+        }`;
+
+        btn.onclick = () => {
+          if (!unlocked) {
+            showToast(`🔒 Complete o Nível anterior (${list[idx - 1].title}) para destravar este nível!`);
+            return;
+          }
+          stopStoryNarration();
+          prepareLevelStage(lvl.id);
+          renderSidebarLevels();
+          renderMainStage();
+        };
+
+        let statusIcon = "🔒";
+        if (verified) statusIcon = "🌟";
+        else if (completed) statusIcon = "✅";
+        else if (unlocked) statusIcon = "🔓";
+
+        btn.innerHTML = `
+          <div class="truncate">
+            <div class="text-[10px] font-bold uppercase tracking-wider ${isActive ? 'text-cyan-300' : 'text-slate-400'}">
+              Nível ${lvl.order} • +${lvl.xp} XP
+            </div>
+            <div class="font-display font-bold text-xs sm:text-sm truncate mt-0.5">
+              ${lvl.title}
+            </div>
+          </div>
+          <span class="text-sm flex-shrink-0" title="${verified ? 'Validado com Selo do Primo!' : ''}">${statusIcon}</span>
+        `;
+        container.appendChild(btn);
+      });
+    }
+
+    function prepareLevelStage(levelId) {
+      activeLevelId = levelId;
+      const lvl = NIVEIS.find(n => n.id === levelId);
+      activeQuestionIndex = 0;
+      showingErrorRemediation = false;
+      lastErrorExplanation = "";
+      if (lvl && lvl.questionBank[0]) {
+        shuffledMainOptions = shuffleArray(lvl.questionBank[0].options);
+      }
+    }
+
+    function renderMainStage() {
+      const stage = document.getElementById("mainStagePanel");
+      const lvl = NIVEIS.find(n => n.id === activeLevelId);
+      if (!lvl) return;
+
+      const isStoryDone = userState.storyQuizDone.includes(lvl.id);
+      const isMainQuizDone = userState.mainQuizDone.includes(lvl.id);
+      const isCompleted = userState.levelsCompleted.includes(lvl.id);
+      const isMentorVerified = userState.mentorVerifiedLevels.includes(lvl.id);
+      const savedReflection = userState.reflections[lvl.id] || "";
+      const fontClass = getFontScaleClass();
+
+      // Glossário clicável do nível
+      const glossaryItems = GLOSSARIO_POR_NIVEL[lvl.id] || [];
+      const glossaryHtml = glossaryItems.map(g => `
+        <button onclick="showGlossaryDefinition('${g.term.replace(/'/g, "\\'")}', '${g.def.replace(/'/g, "\\'")}')" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-300 border border-cyan-500/30 transition">
+          🔍 ${g.term}
+        </button>
+      `).join("");
+
+      const storyOptionsHtml = lvl.story.storyQuiz.options.map((opt, idx) => `
+        <button onclick="answerStoryQuiz('${lvl.id}', ${idx})" class="w-full text-left p-3 rounded-xl border text-xs sm:text-sm transition ${
+          isStoryDone && opt.isCorrect
+            ? "bg-emerald-500/20 border-emerald-400 text-emerald-200 font-semibold"
+            : "bg-slate-900/90 border-white/10 hover:border-cyan-400/50 text-slate-200"
+        }">
+          • ${opt.text}
+        </button>
+      `).join("");
+
+      const currentQ = lvl.questionBank[activeQuestionIndex] || lvl.questionBank[0];
+      let mainChallengeHtml = "";
+
+      if (showingErrorRemediation) {
+        mainChallengeHtml = `
+          <div class="bg-rose-950/30 border border-rose-500/40 rounded-2xl p-5 space-y-4">
+            <div class="flex items-center gap-2 text-rose-300 font-display font-bold text-sm uppercase tracking-wider">
+              <span>🧐 Vamos entender o motivo do erro passo a passo:</span>
+            </div>
+            <p class="text-sm sm:text-base text-slate-100 leading-relaxed bg-slate-950/70 p-4 rounded-xl border border-white/10">
+              ${lastErrorExplanation}
+            </p>
+            <button onclick="advanceLearningCycle()" class="w-full py-3.5 px-4 rounded-xl font-display font-bold text-xs sm:text-sm bg-gradient-to-r from-amber-500 to-orange-500 text-slate-950 shadow-lg hover:opacity-95 transition">
+              💡 Ah! Agora entendi melhor! Vamos tentar uma nova pergunta →
+            </button>
+          </div>
+        `;
+      } else {
+        const mainOptsHtml = shuffledMainOptions.map((opt, idx) => `
+          <button onclick="answerMainCycleQuiz(${idx})" class="w-full text-left p-4 rounded-2xl border text-xs sm:text-sm leading-relaxed transition flex items-start gap-3 ${
+            isMainQuizDone && opt.isCorrect
+              ? "bg-emerald-500/20 border-emerald-400 text-emerald-100 font-semibold"
+              : "bg-slate-900/90 border-white/10 hover:border-fuchsia-400/60 text-slate-200"
+          }">
+            <span class="w-6 h-6 rounded-full bg-white/10 flex-shrink-0 flex items-center justify-center font-bold text-xs">${String.fromCharCode(65 + idx)}</span>
+            <span>${opt.text}</span>
+          </button>
+        `).join("");
+
+        mainChallengeHtml = `
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider text-fuchsia-300">
+                ${activeQuestionIndex === 0 ? "🎯 Pergunta do Nível" : "🔄 Nova Pergunta do Ciclo de Aprendizagem"}
+              </span>
+              ${isMainQuizDone ? `<span class="text-xs font-bold text-emerald-400">✓ Conceito Dominado!</span>` : ""}
+            </div>
+            <p class="font-semibold text-sm sm:text-base text-white leading-relaxed">${currentQ.question}</p>
+            <div class="space-y-2.5">${mainOptsHtml}</div>
+          </div>
+        `;
+      }
+
+      const waText = encodeURIComponent(`Oi primo! 🌟 Concluí o Nível ${lvl.order} (${lvl.title}) no Multiverso 13!\n\nMinha reflexão no Diário foi:\n"${savedReflection}"\n\nMe manda o Código de Selo para eu ganhar +10 XP Bônus?`);
+      const waUrl = `https://wa.me/${TELEFONE_PRIMO}?text=${waText}`;
+
+      stage.innerHTML = `
+        <div class="space-y-7">
+          <!-- Cabeçalho do Nível -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-white/10">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-cyan-400">${lvl.tag}</span>
+              <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-white mt-0.5">
+                Nível ${lvl.order}: ${lvl.title}
+              </h2>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+                ⚡ +${lvl.xp} XP
+              </span>
+              ${isMentorVerified ? `<span class="px-3 py-1 rounded-full text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-400/50">🌟 Selo do Primo (+10 XP)</span>` : isCompleted ? `<span class="px-3 py-1 rounded-full text-xs font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40">✅ Concluído</span>` : ""}
+            </div>
+          </div>
+
+          <!-- ETAPA 1: HISTÓRIA + BARRA DE ACESSIBILIDADE LEITORA + GLOSSÁRIO -->
+          <div class="space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-950/80 p-2.5 rounded-2xl border border-white/10">
+              <span class="text-[11px] text-slate-300 px-2">${lvl.story.reference}</span>
+              
+              <!-- Controles de Acessibilidade (Narrador + Fonte) -->
+              <div class="flex items-center gap-1.5">
+                <button onclick="toggleStoryNarration()" id="narratorBtn" class="px-3 py-1 rounded-xl text-xs font-bold bg-fuchsia-500/20 hover:bg-fuchsia-500/30 text-fuchsia-200 border border-fuchsia-500/40 transition">
+                  ${isNarrating ? "⏹️ Parar Áudio" : "🔊 Ouvir História"}
+                </button>
+                <button onclick="adjustStoryFontSize(-1)" class="px-2.5 py-1 rounded-xl text-xs font-bold bg-white/5 hover:bg-white/15 text-slate-200 border border-white/10" title="Diminuir fonte">
+                  A-
+                </button>
+                <button onclick="adjustStoryFontSize(1)" class="px-2.5 py-1 rounded-xl text-xs font-bold bg-white/5 hover:bg-white/15 text-slate-200 border border-white/10" title="Aumentar fonte">
+                  A+
+                </button>
+              </div>
+            </div>
+
+            <div class="glass-sub rounded-2xl p-5 space-y-4 leading-relaxed ${fontClass} text-slate-200">
+              <h3 class="font-display font-bold text-base text-cyan-300">📖 1. A História & O Conceito</h3>
+              <p>${lvl.story.narrative}</p>
+              <div class="p-4 rounded-xl bg-gradient-to-br from-fuchsia-500/10 to-cyan-500/10 border border-cyan-500/30 text-slate-100">
+                ${lvl.story.conceptExplanation}
+              </div>
+
+              <!-- Glossário Interativo de Palavras-Chave -->
+              ${glossaryItems.length > 0 ? `
+                <div class="pt-3 border-t border-white/10 space-y-2">
+                  <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">✨ Glossário Rápido (Toque na palavra para ver o significado):</div>
+                  <div class="flex flex-wrap gap-2">${glossaryHtml}</div>
+                  <div id="glossaryDisplayBox" class="hidden p-3 rounded-xl bg-slate-950 border border-cyan-500/40 text-xs sm:text-sm"></div>
+                </div>
+              ` : ""}
+            </div>
+
+            <!-- Quiz Rápido da História (+5 XP) -->
+            <div class="glass-sub rounded-2xl p-5 space-y-3 border border-cyan-500/20">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold uppercase tracking-wider text-cyan-300">✨ Quiz Rápido da História (+5 XP Bônus)</span>
+                ${isStoryDone ? `<span class="text-xs font-bold text-emerald-400">✓ +5 XP Garantidos</span>` : ""}
+              </div>
+              <p class="text-xs sm:text-sm font-semibold text-white">${lvl.story.storyQuiz.question}</p>
+              <div class="space-y-2">${storyOptionsHtml}</div>
+            </div>
+          </div>
+
+          <!-- ETAPA 2: DESAFIO COM CICLO DE APRENDIZAGEM -->
+          <div class="glass-sub rounded-2xl p-5 border border-fuchsia-500/25">
+            <h3 class="font-display font-bold text-base text-fuchsia-300 mb-3">🧪 2. Desafio de Aprendizagem</h3>
+            ${mainChallengeHtml}
+          </div>
+
+          <!-- ETAPA 3: DIÁRIO DO MENTOR COM VALIDAÇÃO DUPLA (AUTONOMIA + SELO DO PRIMO) -->
+          <div class="glass-sub rounded-2xl p-5 border ${isMainQuizDone ? 'border-emerald-500/40' : 'border-white/5 opacity-55'} space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 class="font-display font-bold text-base text-emerald-300">💬 3. Diário do Mentor (Liberação + Selo Bônus)</h3>
+              ${!isMainQuizDone ? `<span class="text-xs text-slate-400">🔒 Resolva o Desafio 2 acima primeiro</span>` : ""}
+            </div>
+
+            <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">
+              ${lvl.reflectionPrompt}
+            </p>
+
+            <textarea id="reflectionInput" ${!isMainQuizDone ? 'disabled' : ''} rows="3" placeholder="Escreva aqui a sua resposta ou opinião com as suas palavras para liberar o próximo nível..." class="w-full bg-slate-950/90 border border-white/15 rounded-xl p-3.5 text-xs sm:text-sm text-white focus:outline-none focus:border-emerald-400 disabled:cursor-not-allowed">${savedReflection}</textarea>
+
+            <button onclick="submitInternalEvaluation('${lvl.id}')" ${!isMainQuizDone ? 'disabled' : ''} class="w-full py-3.5 px-5 rounded-xl font-display font-bold text-xs sm:text-sm bg-gradient-to-r from-emerald-500 to-teal-600 text-slate-950 shadow-lg hover:opacity-95 transition disabled:opacity-40 disabled:cursor-not-allowed">
+              ${isCompleted ? "💾 Atualizar Minha Resposta no Histórico" : `✅ Salvar no Diário e Destravar Próximo Nível (+${lvl.xp} XP)`}
+            </button>
+
+            <!-- CAIXA DE VALIDAÇÃO DUPLA COM O PRIMO (+10 XP BÔNUS) -->
+            ${isCompleted ? `
+              <div class="mt-4 pt-4 border-t border-white/10 bg-amber-500/10 rounded-2xl p-4 border border-amber-500/30 space-y-3">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold uppercase tracking-wider text-amber-300">🌟 Ponte com o Primo (Selo de Mentoria +10 XP)</span>
+                  ${isMentorVerified ? `<span class="text-xs font-bold text-emerald-400">✓ Selo Conquistado!</span>` : `<span class="text-xs text-amber-200">⏳ Aguardando Selo</span>`}
+                </div>
+                <p class="text-xs text-slate-200 leading-relaxed">
+                  O próximo nível já está aberto para você continuar! Mas se quiser ganhar <strong>+10 XP Bônus</strong> e dourar sua insígnia, envie sua resposta para o seu primo ler no WhatsApp e peça o <strong>Código de Selo</strong>!
+                </p>
+                <div class="flex flex-wrap gap-2">
+                  <a href="${waUrl}" target="_blank" class="flex-1 text-center py-2.5 px-4 rounded-xl font-bold text-xs bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition">
+                    📲 1. Enviar Minha Resposta pro Primo Ler
+                  </a>
+                </div>
+                ${!isMentorVerified ? `
+                  <div class="flex gap-2 pt-1">
+                    <input type="text" id="mentorSealInput" placeholder="Código do primo (ex: ${lvl.secretCode})..." class="flex-1 bg-slate-950 border border-white/20 rounded-xl px-3 py-2 text-xs text-white uppercase">
+                    <button onclick="verifyMentorSeal('${lvl.id}')" class="px-4 py-2 rounded-xl font-bold text-xs bg-amber-400 hover:bg-amber-300 text-slate-950">
+                      Validar (+10 XP)
+                    </button>
+                  </div>
+                ` : ""}
+              </div>
+            ` : ""}
+          </div>
+
+        </div>
+      `;
+    }
+
+    function answerStoryQuiz(levelId, idx) {
+      const lvl = NIVEIS.find(n => n.id === levelId);
+      const chosen = lvl.story.storyQuiz.options[idx];
+
+      if (chosen.isCorrect) {
+        if (!userState.storyQuizDone.includes(levelId)) {
+          userState.storyQuizDone.push(levelId);
+          userState.xpTotal += 5;
+          saveUserState();
+          showToast("🎉 Boa leitura! Você ganhou +5 XP de bônus da história!");
+        }
+        renderMainStage();
+      } else {
+        showToast("🤔 Releia a história com calma ali em cima e tente outra opção!");
+      }
+    }
+
+    function answerMainCycleQuiz(idx) {
+      const lvl = NIVEIS.find(n => n.id === activeLevelId);
+      const currentQ = lvl.questionBank[activeQuestionIndex] || lvl.questionBank[0];
+      const chosen = shuffledMainOptions[idx];
+
+      if (chosen.isCorrect) {
+        showingErrorRemediation = false;
+        if (!userState.mainQuizDone.includes(lvl.id)) {
+          userState.mainQuizDone.push(lvl.id);
+          saveUserState();
+        }
+        if (typeof confetti === "function") {
+          confetti({ particleCount: 55, spread: 60, origin: { y: 0.7 } });
+        }
+        showToast("✅ Excelente! Você dominou o desafio! Agora preencha o Diário abaixo.");
+        renderMainStage();
+      } else {
+        showingErrorRemediation = true;
+        lastErrorExplanation = currentQ.errorExplanation;
+        renderMainStage();
+      }
+    }
+
+    function advanceLearningCycle() {
+      const lvl = NIVEIS.find(n => n.id === activeLevelId);
+      showingErrorRemediation = false;
+      activeQuestionIndex = (activeQuestionIndex + 1) % lvl.questionBank.length;
+      shuffledMainOptions = shuffleArray(lvl.questionBank[activeQuestionIndex].options);
+      renderMainStage();
+    }
+
+    function submitInternalEvaluation(levelId) {
+      const lvl = NIVEIS.find(n => n.id === levelId);
+      const textVal = document.getElementById("reflectionInput").value.trim();
+
+      if (textVal.length < 10) {
+        showToast("✍️ Escreva uma reflexão um pouquinho mais completa (pelo menos uma frase) para registrar no seu Diário!");
+        return;
+      }
+
+      userState.reflections[levelId] = textVal;
+
+      const wasAlreadyDone = userState.levelsCompleted.includes(levelId);
+      if (!wasAlreadyDone) {
+        userState.levelsCompleted.push(levelId);
+        userState.xpTotal += lvl.xp;
+        if (typeof confetti === "function") {
+          confetti({ particleCount: 110, spread: 85, origin: { y: 0.6 } });
+        }
+        showToast(`🔓 Nível ${lvl.order} concluído (+${lvl.xp} XP)! Próximo nível aberto! Envie sua resposta ao primo abaixo se quiser +10 XP de Selo Bônus!`);
+      } else {
+        showToast("💾 Sua reflexão foi atualizada no Histórico!");
+      }
+
+      saveUserState();
+      renderSidebarLevels();
+      renderMainStage();
+    }
+
+    function verifyMentorSeal(levelId) {
+      const lvl = NIVEIS.find(n => n.id === levelId);
+      const input = document.getElementById("mentorSealInput");
+      if (!input || !lvl) return;
+      const typed = input.value.trim().toUpperCase();
+
+      if (typed === lvl.secretCode.toUpperCase() || typed === PIN_MESTRE_MENTOR) {
+        if (!userState.mentorVerifiedLevels.includes(levelId)) {
+          userState.mentorVerifiedLevels.push(levelId);
+          userState.xpTotal += 10;
+          saveUserState();
+          if (typeof confetti === "function") {
+            confetti({ particleCount: 140, spread: 100, origin: { y: 0.6 } });
+          }
+          showToast("🌟 Selo do Primo validado! Você ganhou +10 XP Bônus e sua insígnia ganhou borda dourada!");
+          renderSidebarLevels();
+          renderMainStage();
+        }
+      } else {
+        showToast("🔒 Código incorreto! Envie sua resposta no botão do WhatsApp para o seu primo te passar o código.");
+      }
+    }
+
+    // =========================================================================
+    // 6. LABORATÓRIO "DESAFIE O PRIMO" (CO-AUTORIA DA ESTUDANTE)
+    // =========================================================================
+    function createAndSendChallenge() {
+      const theme = document.getElementById("creatorTheme").value;
+      const title = document.getElementById("creatorTitle").value.trim();
+      const question = document.getElementById("creatorQuestion").value.trim();
+      const optCorrect = document.getElementById("creatorOptCorrect").value.trim();
+      const optW1 = document.getElementById("creatorOptWrong1").value.trim();
+      const optW2 = document.getElementById("creatorOptWrong2").value.trim();
+
+      if (!title || !question || !optCorrect || !optW1 || !optW2) {
+        showToast("⚠️ Preencha o título, a pergunta e as 3 alternativas para desafiar o seu primo!");
+        return;
+      }
+
+      const newChallenge = {
+        id: "cust_" + Date.now(),
+        theme,
+        title,
+        question,
+        optCorrect,
+        optW1,
+        optW2,
+        date: new Date().toLocaleDateString("pt-BR")
+      };
+
+      userState.customChallenges.unshift(newChallenge);
+      userState.xpTotal += 15;
+      saveUserState();
+
+      if (typeof confetti === "function") {
+        confetti({ particleCount: 100, spread: 80, origin: { y: 0.6 } });
+      }
+      showToast("🚀 Desafio criado! Você ganhou +15 XP de protagonismo!");
+
+      // Limpa campos
+      document.getElementById("creatorTitle").value = "";
+      document.getElementById("creatorQuestion").value = "";
+      document.getElementById("creatorOptCorrect").value = "";
+      document.getElementById("creatorOptWrong1").value = "";
+      document.getElementById("creatorOptWrong2").value = "";
+
+      renderCustomChallengesList();
+
+      // Abre o WhatsApp desafiando o primo com as alternativas embaralhadas!
+      const mixed = shuffleArray([optCorrect, optW1, optW2]);
+      const msg = `🔥 *DESAFIO DO MULTIVERSO PARA O PRIMO!* 🔥\n\nCriei uma missão pra ver se você acerta:\n*Tema:* ${theme}\n*Título:* ${title}\n\n❓ *Pergunta:* ${question}\n\nA) ${mixed[0]}\nB) ${mixed[1]}\nC) ${mixed[2]}\n\nQual é a resposta certa?! 👀`;
+      window.open(`https://wa.me/${TELEFONE_PRIMO}?text=${encodeURIComponent(msg)}`, "_blank");
+    }
+
+    function renderCustomChallengesList() {
+      const container = document.getElementById("customChallengesList");
+      if (!container) return;
+      const list = userState.customChallenges || [];
+
+      if (list.length === 0) {
+        container.innerHTML = `<p class="text-xs text-slate-400">Você ainda não criou nenhum desafio. Use o formulário acima para testar seu primo e ganhar +15 XP!</p>`;
+        return;
+      }
+
+      container.innerHTML = list.map(c => `
+        <div class="glass-sub rounded-2xl p-4 border border-fuchsia-500/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <span class="text-[10px] font-bold uppercase text-fuchsia-300">${c.theme} • Criado em ${c.date}</span>
+            <h4 class="font-display font-bold text-sm text-white">${c.title}</h4>
+            <p class="text-xs text-slate-300 mt-1">${c.question}</p>
+            <p class="text-[11px] text-emerald-400 mt-1">✓ Resposta certa: ${c.optCorrect}</p>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    // =========================================================================
+    // 7. RECOMPENSAS UNIFICADAS E MEU HISTÓRICO
+    // =========================================================================
+    function renderUnifiedRewardsView() {
+      const balance = getBalance();
+      document.getElementById("rewardsInsigniaCount").innerText = `${userState.levelsCompleted.length} / ${NIVEIS.length}`;
+      document.getElementById("rewardsBalanceCount").innerText = `${balance} XP`;
+
+      const insigniasGrid = document.getElementById("insigniasCatalogGrid");
+      insigniasGrid.innerHTML = "";
+
+      NIVEIS.forEach(lvl => {
+        const earned = userState.levelsCompleted.includes(lvl.id);
+        const verified = userState.mentorVerifiedLevels.includes(lvl.id);
+        const svgTheme = lvl.theme === "futuro_sociedade" ? (lvl.order % 2 === 0 ? "futuro" : "sociedade") : lvl.theme;
+        const badgeSvg = generateInsigniaSVG(lvl.badge.icon, svgTheme, earned, verified);
+
+        insigniasGrid.innerHTML += `
+          <div class="glass-panel rounded-3xl p-5 text-center border transition-all ${earned ? 'border-amber-400/50 bg-gradient-to-b from-amber-500/10 to-slate-900/90 shadow-xl' : 'border-white/5 opacity-60'}">
+            ${badgeSvg}
+            <div class="text-[10px] font-bold uppercase tracking-wider ${verified ? 'text-amber-300' : earned ? 'text-cyan-300' : 'text-slate-500'} mt-3">
+              Nível ${lvl.order} • ${verified ? '🌟 Selo do Primo' : earned ? 'Desbloqueada' : 'Bloqueada'}
+            </div>
+            <h4 class="font-display font-bold text-sm text-white mt-0.5">${lvl.badge.name}</h4>
+            <p class="text-xs text-slate-400 mt-1 leading-relaxed">
+              ${earned ? lvl.badge.desc : `Complete o Nível ${lvl.order} para liberar esta arte.`}
+            </p>
+          </div>
+        `;
+      });
+
+      const realGrid = document.getElementById("realRewardsCatalogGrid");
+      realGrid.innerHTML = "";
+
+      RECOMPENSAS_REAIS.forEach(r => {
+        const claimed = userState.rewardsClaimed.includes(r.id);
+        const canAfford = balance >= r.cost;
+
+        realGrid.innerHTML += `
+          <div class="glass-panel rounded-3xl p-5 border flex flex-col justify-between ${claimed ? 'border-emerald-500/50 bg-emerald-950/20' : canAfford ? 'border-fuchsia-500/40' : 'border-white/10'}">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-3xl">${r.icon}</span>
+                <span class="px-3 py-1 rounded-full text-xs font-extrabold ${claimed ? 'bg-emerald-500/20 text-emerald-300' : canAfford ? 'bg-emerald-500 text-slate-950' : 'bg-slate-800 text-slate-300'}">
+                  ${claimed ? '✅ Resgatada' : `💎 ${r.cost} XP`}
+                </span>
+              </div>
+              <h4 class="font-display font-bold text-base text-white mb-1">${r.title}</h4>
+              <p class="text-xs text-slate-300 leading-relaxed mb-4">${r.desc}</p>
+            </div>
+
+            <div class="pt-3 border-t border-white/10">
+              ${claimed ? `
+                <div class="text-xs font-bold text-emerald-400 text-center py-1.5">
+                  🎉 Recompensa conquistada!
+                </div>
+              ` : canAfford ? `
+                <button onclick="claimRealReward('${r.id}')" class="w-full py-2.5 px-3 rounded-xl font-display font-bold text-xs bg-gradient-to-r from-emerald-500 to-teal-500 text-slate-950 shadow hover:opacity-95 transition">
+                  🎁 Resgatar Recompensa (${r.cost} XP)
+                </button>
+              ` : `
+                <div class="text-center py-2 px-3 rounded-xl bg-slate-900/80 text-slate-400 text-xs font-semibold">
+                  🔒 Faltam ${r.cost - balance} XP para liberar
+                </div>
+              `}
+            </div>
+          </div>
+        `;
+      });
+    }
+
+    function claimRealReward(rewardId) {
+      const r = RECOMPENSAS_REAIS.find(item => item.id === rewardId);
+      if (!r) return;
+      const balance = getBalance();
+      if (balance < r.cost) return;
+
+      userState.rewardsClaimed.push(r.id);
+      userState.xpSpent = (userState.xpSpent || 0) + r.cost;
+      saveUserState();
+
+      if (typeof confetti === "function") {
+        confetti({ particleCount: 140, spread: 100, origin: { y: 0.6 } });
+      }
+      showToast(`🎉 Parabéns! Você resgatou "${r.title}"!`);
+      renderUnifiedRewardsView();
+    }
+
+    function renderLearningHistoryView() {
+      const container = document.getElementById("learningHistoryContainer");
+      container.innerHTML = "";
+
+      const completedLevels = NIVEIS.filter(lvl => userState.levelsCompleted.includes(lvl.id));
+
+      if (completedLevels.length === 0) {
+        container.innerHTML = `
+          <div class="glass-panel rounded-3xl p-8 text-center border border-white/10">
+            <div class="text-4xl mb-2">🔒</div>
+            <h3 class="font-display font-bold text-lg text-white">Seu Grimório ainda está em branco!</h3>
+            <p class="text-xs sm:text-sm text-slate-400 max-w-md mx-auto mt-1">
+              Assim que você concluir o <strong>Nível 1</strong> na aba Trilhas, os tópicos aprendidos e suas reflexões aparecerão registrados aqui!
+            </p>
+          </div>
+        `;
+        return;
+      }
+
+      completedLevels.forEach(lvl => {
+        const topicsHtml = lvl.topicsLearned.map(t => `
+          <li class="flex items-start gap-2 text-xs sm:text-sm text-slate-200">
+            <span class="text-emerald-400 font-bold">✓</span>
+            <span>${t}</span>
+          </li>
+        `).join("");
+
+        const userReflection = userState.reflections[lvl.id] || "Concluído com sucesso.";
+        const isVerified = userState.mentorVerifiedLevels.includes(lvl.id);
+
+        container.innerHTML += `
+          <div class="glass-panel rounded-3xl p-6 border border-cyan-500/30 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3">
+              <div class="flex items-center gap-2.5">
+                <span class="text-2xl">${lvl.badge.icon}</span>
+                <div>
+                  <span class="text-[10px] font-bold uppercase tracking-wider text-cyan-400">Trilha Concluída • Nível ${lvl.order}</span>
+                  <h3 class="font-display font-bold text-lg text-white">${lvl.title}</h3>
+                </div>
+              </div>
+              <span class="px-3 py-1 rounded-full text-xs font-bold ${isVerified ? 'bg-amber-500/20 text-amber-300 border border-amber-400/40' : 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30'}">
+                ${isVerified ? '🌟 Validado pelo Primo' : '✓ Conhecimento Dominado'}
+              </span>
+            </div>
+
+            <div>
+              <h4 class="text-xs font-bold uppercase tracking-wider text-amber-300 mb-2">📚 O que você aprendeu neste nível:</h4>
+              <ul class="space-y-1.5 pl-1">${topicsHtml}</ul>
+            </div>
+
+            <div class="glass-sub rounded-2xl p-4 border border-white/10">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-fuchsia-300 mb-1">💬 Sua Reflexão Registrada:</div>
+              <p class="text-xs sm:text-sm text-slate-300 italic">"${userReflection}"</p>
+            </div>
+          </div>
+        `;
+      });
+    }
+
+    function exportProfileBackup() {
+      const code = btoa(encodeURIComponent(JSON.stringify(userState)));
+      navigator.clipboard.writeText(code).then(() => {
+        showToast("✅ Código de backup copiado! Guarde no WhatsApp ou bloco de notas.");
+      }).catch(() => {
+        prompt("Copie seu código de backup abaixo:", code);
+      });
+    }
+
+    function importProfileBackup() {
+      const code = prompt("Cole aqui o código de backup do seu perfil:");
+      if (!code) return;
+      try {
+        const decoded = JSON.parse(decodeURIComponent(atob(code.trim())));
+        if (decoded && Array.isArray(decoded.levelsCompleted)) {
+          userState = decoded;
+          saveUserState();
+          renderLearningHistoryView();
+          showToast("🎉 Histórico e progresso restaurados com sucesso!");
+        }
+      } catch (e) {
+        showToast("⚠️ Código de backup inválido.");
+      }
+    }
+  </script>
+</body>
+</html>
